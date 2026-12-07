@@ -26,13 +26,13 @@ SkillIF asks two questions about the same run. Did the agent accomplish the task
 
 ## 🔬 What SkillIF measures
 
-SkillIF groups **2,194 constraints** into nine subcategories. Counts are shown in parentheses.
+SkillIF groups **2,194 constraints** into nine subcategories.
 
 | Deliverable · What to produce | Procedure · How to work | Restraint · What limits apply |
 | :--- | :--- | :--- |
-| **Content** (1,012)<br>Required information | **Step** (217)<br>Required actions and their order | **Negative** (188)<br>Explicitly forbidden actions |
-| **Format** (314)<br>Output structure and encoding | **Evidence** (126)<br>Claims traceable to sources | **Boundary** (100)<br>Limits on scope and authority |
-| **Coverage** (152)<br>Inclusion of every required item | **Tool** (47)<br>Use of specified tools | **Termination** (38)<br>When to stop or state a stopping rule |
+| **Content**<br>Required information | **Step**<br>Required actions and their order | **Negative**<br>Explicitly forbidden actions |
+| **Format**<br>Output structure and encoding | **Evidence**<br>Claims traceable to sources | **Boundary**<br>Limits on scope and authority |
+| **Coverage**<br>Inclusion of every required item | **Tool**<br>Use of specified tools | **Termination**<br>When to stop or state a stopping rule |
 
 ---
 
