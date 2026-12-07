@@ -8,7 +8,7 @@ That is the idea behind this repository. We pair reusable skill packages with co
 
 The [results explorer](https://mr5xiaojie.github.io/skillexperiment/) lets you filter by model or harness, sort the score table, and compare one requirement type at a time. The CSV is there too, if you would rather work with the numbers yourself.
 
-[![Preview of the results explorer](docs/assets/explorer-preview.png)](https://mr5xiaojie.github.io/skillexperiment/)
+[![SkillIF framework showing benchmark construction, agent execution, and evaluation of skill adherence](docs/assets/skillif-framework.png)](https://mr5xiaojie.github.io/skillexperiment/)
 
 ## Run the explorer locally
 
