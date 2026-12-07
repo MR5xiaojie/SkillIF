@@ -26,19 +26,13 @@ SkillIF asks two questions about the same run. Did the agent accomplish the task
 
 ## 🔬 What SkillIF measures
 
-SkillIF groups **2,194 constraints** into three families and nine subcategories.
+SkillIF groups **2,194 constraints** into nine subcategories. Counts are shown in parentheses.
 
-| Family | Subcategory | Constraints | What it checks |
-| --- | --- | ---: | --- |
-| Deliverable | Content | 1,012 | Does the output include the required information? |
-| Deliverable | Format | 314 | Does the output follow the specified structure or encoding? |
-| Deliverable | Coverage | 152 | Does the output address every required item? |
-| Procedure | Step | 217 | Did the agent perform the required actions in the prescribed order? |
-| Procedure | Evidence | 126 | Can the agent’s claims be traced to supporting sources? |
-| Procedure | Tool | 47 | Did the agent use the specified tool as instructed? |
-| Restraint | Negative | 188 | Did the agent avoid explicitly prohibited actions? |
-| Restraint | Boundary | 100 | Did the agent stay within the permitted scope? |
-| Restraint | Termination | 38 | Did the agent stop when required or state the required stopping rule? |
+| Deliverable · What to produce | Procedure · How to work | Restraint · What limits apply |
+| :--- | :--- | :--- |
+| **Content** (1,012)<br>Required information | **Step** (217)<br>Required actions and their order | **Negative** (188)<br>Explicitly forbidden actions |
+| **Format** (314)<br>Output structure and encoding | **Evidence** (126)<br>Claims traceable to sources | **Boundary** (100)<br>Limits on scope and authority |
+| **Coverage** (152)<br>Inclusion of every required item | **Tool** (47)<br>Use of specified tools | **Termination** (38)<br>When to stop or state a stopping rule |
 
 ---
 
