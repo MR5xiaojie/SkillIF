@@ -12,7 +12,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = Path(os.environ.get("SKILLIF_SITE_DIR", ROOT / "docs")).resolve()
-PAGES = "https://mr5xiaojie.github.io/skillexperiment/"
+PAGES = "https://mr5xiaojie.github.io/SkillIF/"
 PAPER = Path("paper/skillif.pdf")
 
 # Figure 2 in the paper groups the 96 evaluated packages by application domain.
@@ -116,7 +116,7 @@ class SiteReleaseTests(unittest.TestCase):
                 with self.subTest(page=path.name, link=link):
                     url = urlsplit(urljoin(page_url, link))
                     if url.hostname == "github.com":
-                        source = re.fullmatch(r"/MR5xiaojie/skillexperiment/(blob|tree)/main/(.+)", unquote(url.path))
+                        source = re.fullmatch(r"/MR5xiaojie/SkillIF/(blob|tree)/main/(.+)", unquote(url.path))
                         if source:
                             target = ROOT / source[2]
                             self.assertTrue(target.is_file() if source[1] == "blob" else target.is_dir(), target)

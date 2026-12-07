@@ -1,6 +1,6 @@
 # Reuse and attribution
 
-This release has no repository-wide license. Reuse terms for the SkillIF runner and judge, benchmark rubrics and checks, aggregate scores, research site, and paper are unspecified at the project level. The paper describes how the authors selected and adapted the skills in Section 3.2. Citation metadata identifies the work and its authors. [Paper](https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf#page=3) · [Citation metadata](../CITATION.cff)
+This release has no repository-wide license. Reuse terms for the SkillIF runner and judge, benchmark rubrics and checks, aggregate scores, research site, and paper are unspecified at the project level. The paper describes how the authors selected and adapted the skills in Section 3.2. Citation metadata identifies the work and its authors. [Paper](https://mr5xiaojie.github.io/SkillIF/paper/skillif.pdf#page=3) · [Citation metadata](../CITATION.cff)
 
 ## Component notices
 

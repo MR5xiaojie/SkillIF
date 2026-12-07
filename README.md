@@ -4,11 +4,11 @@
 
 **Do Agents Follow Their Skills?**
 
-[Read the paper](https://mr5xiaojie.github.io/skillexperiment/#paper-reader) · [Inspect a scoring rule](complex-skills/006-capture-triage/SCORING.yaml#L314) · [Get the score CSV](results/configuration_scores.csv)
+[Read the paper](https://mr5xiaojie.github.io/SkillIF/#paper-reader) · [Inspect a scoring rule](complex-skills/006-capture-triage/SCORING.yaml#L314) · [Get the score CSV](results/configuration_scores.csv)
 
 </div>
 
-SkillIF measures how closely an agent follows a supplied skill while completing a task. One customer-acquisition plan **passed all 7 task criteria but met only 2 of 16 skill requirements**. It omitted the market-timing analysis and the final quality checklist. Across the study, **298 of 717 runs that passed the task (41.6%)** met fewer than half of their assessed skill requirements. [Case study, Table 14](https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf#page=24)
+SkillIF measures how closely an agent follows a supplied skill while completing a task. One customer-acquisition plan **passed all 7 task criteria but met only 2 of 16 skill requirements**. It omitted the market-timing analysis and the final quality checklist. Across the study, **298 of 717 runs that passed the task (41.6%)** met fewer than half of their assessed skill requirements. [Case study, Table 14](https://mr5xiaojie.github.io/SkillIF/paper/skillif.pdf#page=24)
 
 **What we evaluated.** The paper reports 1,056 runs. Each of the 11 model–harness configurations ran the same 96 skill–task pairs across ten domains. The skills were adapted for autonomous execution.
 
@@ -19,8 +19,8 @@ SkillIF measures how closely an agent follows a supplied skill while completing 
 The capture-triage skill tells the agent to read every capture before editing a daily note. Try the mechanical part of criterion **C29** with Python 3.10 or later. The example runs the published checker on two tiny synthetic tool logs. It uses only the standard library and runs offline after cloning.
 
 ```sh
-git clone https://github.com/MR5xiaojie/skillexperiment.git
-cd skillexperiment
+git clone https://github.com/MR5xiaojie/SkillIF.git
+cd SkillIF
 python examples/check_c29.py
 ```
 
@@ -45,15 +45,15 @@ The task judge assesses the outcome. SkillIF also checks the delivered files and
 
 In the rubric files, the category named `process` corresponds to **Step** in the paper and CSV.
 
-[![SkillIF framework showing benchmark construction, agent execution, and evaluation of skill adherence](docs/assets/skillif-framework.svg)](https://mr5xiaojie.github.io/skillexperiment/assets/skillif-framework.svg)
+[![SkillIF framework showing benchmark construction, agent execution, and evaluation of skill adherence](docs/assets/skillif-framework.svg)](https://mr5xiaojie.github.io/SkillIF/assets/skillif-framework.svg)
 
-*Figure 1. Each requirement is checked against tool calls, responses, or saved files.* [Enlarge figure](https://mr5xiaojie.github.io/skillexperiment/assets/skillif-framework.svg)
+*Figure 1. Each requirement is checked against tool calls, responses, or saved files.* [Enlarge figure](https://mr5xiaojie.github.io/SkillIF/assets/skillif-framework.svg)
 
 <details>
 <summary>View the 10 application domains</summary>
 
 <p align="center">
-  <a href="https://mr5xiaojie.github.io/skillexperiment/assets/skill-domains.svg">
+  <a href="https://mr5xiaojie.github.io/SkillIF/assets/skill-domains.svg">
     <img src="docs/assets/skill-domains.svg" width="780" alt="Distribution of 96 skills across 10 domains, with 8 to 12 skills per domain. Frontend, Design &amp; Games has 12, and Marketing &amp; Content has 11.">
   </a>
 </p>
@@ -62,7 +62,7 @@ In the rubric files, the category named `process` corresponds to **Step** in the
 
 ## 📊 Paper results
 
-**Procedure had the lowest adherence in all 11 configurations.** For example, GLM 5.2 under Codex satisfied 57.4% of deliverable requirements and 43.8% of procedure requirements, averaged per skill. Across all configurations, explicit prohibitions were followed more consistently than scope limits or stopping rules. [Compare the three families](https://mr5xiaojie.github.io/skillexperiment/#results)
+**Procedure had the lowest adherence in all 11 configurations.** For example, GLM 5.2 under Codex satisfied 57.4% of deliverable requirements and 43.8% of procedure requirements, averaged per skill. Across all configurations, explicit prohibitions were followed more consistently than scope limits or stopping rules. [Compare the three families](https://mr5xiaojie.github.io/SkillIF/#results)
 
 <details>
 <summary>Table 2 · Overall adherence for the 11 paper configurations</summary>
@@ -82,12 +82,12 @@ Each skill contributes equally to the overall score. Qwen 3.8-Max ran only under
 
 ### Released scores
 
-The CSV gives nine subcategory scores for **seven configurations**. Six also appear in the paper’s Table 2. The seventh, GLM-5.3-Flash under Claude Code, comes from the first of three supplementary execution rounds. Each percentage averages per-skill pass rates over the skills assessed for that subcategory. [Browse the released scores](https://mr5xiaojie.github.io/skillexperiment/#score-explorer) · [CSV](results/configuration_scores.csv)
+The CSV gives nine subcategory scores for **seven configurations**. Six also appear in the paper’s Table 2. The seventh, GLM-5.3-Flash under Claude Code, comes from the first of three supplementary execution rounds. Each percentage averages per-skill pass rates over the skills assessed for that subcategory. [Browse the released scores](https://mr5xiaojie.github.io/SkillIF/#score-explorer) · [CSV](results/configuration_scores.csv)
 
 ## 📄 Paper and reuse
 
 Jinhang Feng, Yirong Zeng, Shen You, Yufei Liu, Yutai Hou, Yuxian Wang, Wu Ning, WangXu, Tao Ye, and Dandan Tu.
 
-[*SkillIF: Do Agents Follow Their Skills?* (PDF)](https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf) · [Citation metadata](CITATION.cff)
+[*SkillIF: Do Agents Follow Their Skills?* (PDF)](https://mr5xiaojie.github.io/SkillIF/paper/skillif.pdf) · [Citation metadata](CITATION.cff)
 
 Licensing information is recorded by component. The release has no repository-wide license. [Reuse and component notices](guides/reuse.md) · [Contribute or preview the site locally](CONTRIBUTING.md#work-on-the-research-site)

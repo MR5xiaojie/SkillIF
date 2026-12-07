@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use SkillIF in your research, please cite the accompanying paper."
 title: "SkillIF: Do Agents Follow Their Skills?"
-repository-code: "https://github.com/MR5xiaojie/skillexperiment"
+repository-code: "https://github.com/MR5xiaojie/SkillIF"
 authors:
   - given-names: Jinhang
     family-names: Feng
@@ -25,7 +25,7 @@ authors:
 preferred-citation:
   type: article
   title: "SkillIF: Do Agents Follow Their Skills?"
-  url: "https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf"
+  url: "https://mr5xiaojie.github.io/SkillIF/paper/skillif.pdf"
   authors:
     - given-names: Jinhang
       family-names: Feng

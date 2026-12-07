@@ -46,7 +46,7 @@
       selected = type;
       const { file, label } = documents[type];
       const path = "complex-skills/" + skill.id + "/" + file;
-      source.href = "https://github.com/MR5xiaojie/skillexperiment/blob/main/" + path;
+      source.href = "https://github.com/MR5xiaojie/SkillIF/blob/main/" + path;
       source.setAttribute("aria-label", "GitHub source for " + skill.title + ", " + file);
       for (const button of controls.querySelectorAll("button")) {
         button.setAttribute("aria-pressed", String(button.dataset.file === type));
@@ -196,7 +196,7 @@
     } catch {
       status.textContent = "The skill catalog could not be loaded. ";
       const link = element("a", "", "Browse the packages on GitHub");
-      link.href = "https://github.com/MR5xiaojie/skillexperiment/tree/main/complex-skills";
+      link.href = "https://github.com/MR5xiaojie/SkillIF/tree/main/complex-skills";
       status.append(link);
       search.disabled = true;
       domain.disabled = true;

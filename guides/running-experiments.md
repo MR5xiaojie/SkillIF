@@ -62,7 +62,7 @@ The `.s` suffix identifies a mechanical verdict. For example, `C29.s` checks the
 
 ### Missing verdicts and score denominators
 
-For the paper, a criterion with both checks configured requires both to pass. Skill adherence is the share of satisfied criteria among those with a final verdict. Appendix K.6 reports that all 24,134 criterion evaluations in the original 1,056 runs had a verdict. Four criteria had only a mechanical check configured in each of the 11 configurations. [Paper, Appendix K.6](https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf#page=41)
+For the paper, a criterion with both checks configured requires both to pass. Skill adherence is the share of satisfied criteria among those with a final verdict. Appendix K.6 reports that all 24,134 criterion evaluations in the original 1,056 runs had a verdict. Four criteria had only a mechanical check configured in each of the 11 configurations. [Paper, Appendix K.6](https://mr5xiaojie.github.io/SkillIF/paper/skillif.pdf#page=41)
 
 For a new run, the released judge applies the rubric’s combination rule when both verdicts arrive. When just one arrives, it uses that verdict. For C29, a passing mechanical check and a missing model verdict therefore produce a pass. The judge uses the rubric’s declared `total_items` as the denominator, so a criterion with neither verdict earns zero credit and still counts toward the total. Inspect the returned `script`, `llm`, and `llm_error` fields for missing judgments before comparing a new score with the paper. [Score calculation](../judge.py#L419-L476)
 
