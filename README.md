@@ -1,43 +1,74 @@
-# SkillIF: Do Agents Follow Their Skills?
+<div align="center">
 
-[Paper (PDF)](paper/skillif.pdf) · [Results explorer](https://mr5xiaojie.github.io/skillexperiment/) · [Skill packages](complex-skills/) · [Scores (CSV)](results/configuration_scores.csv)
+# 🧭 SkillIF
 
-**SkillIF** measures how closely an agent follows a skill it has been given. The benchmark pairs **96 skills across 10 domains** with executable tasks and checks **2,194 requirements** drawn from the skill specifications.
+**Do Agents Follow Their Skills?**
 
-In one experiment, an agent wrote a customer-acquisition plan that passed all seven task criteria. It proposed three strategies with steps, metrics, and milestones. Yet it satisfied only two of the skill’s sixteen requirements. Its analysis omitted market timing, and neither its tool log nor its final plan contained the required quality checklist.
+*A benchmark for measuring how closely agents follow the skills they are given.*
+
+**96 skills** · **10 domains** · **2,194 constraints** · **1,056 runs**
+
+[📄 Paper](paper/skillif.pdf) · [📊 Results explorer](https://mr5xiaojie.github.io/skillexperiment/) · [🗂️ Skill packages](complex-skills/) · [⬇️ Scores (CSV)](results/configuration_scores.csv)
+
+</div>
+
+---
+
+## 📖 Overview
+
+An agent wrote a customer-acquisition plan with three strategies, complete with metrics and milestones. The plan passed **all 7 task criteria**. It met **2 of 16 skill requirements**. The skill called for an analysis of market timing and a final quality checklist. Neither appeared in the execution record.
+
+SkillIF asks two questions about the same run. Did the agent accomplish the task? Which of the skill’s instructions did it follow? Each task brief gives the agent a concrete goal. A separate skill document specifies what to deliver, how to do the work, and when to stop.
 
 [![SkillIF framework showing benchmark construction, agent execution, and evaluation of skill adherence](docs/assets/skillif-framework.svg)](https://mr5xiaojie.github.io/skillexperiment/assets/skillif-framework.svg)
 
-## How SkillIF measures adherence
+> **Figure 1. The SkillIF evaluation pipeline.** Each agent receives a skill and task inputs in a fresh workspace. Tool calls, responses, and output files provide the evidence for scoring individual requirements.
 
-Each agent starts in a fresh workspace with the task inputs and its assigned skill. The task brief describes the goal. The skill supplies the workflow and constraints. SkillIF records tool calls and their results, the agent’s response, and the files it produces.
+## 🔬 What SkillIF measures
 
-| Requirement family | What it measures | Types |
-| --- | --- | --- |
-| Deliverable | What the output contains, how it is structured, and whether it covers every required item | Content, format, coverage |
-| Procedure | Which actions the agent takes, in what order, and what evidence and tools it uses | Step, evidence, tool |
-| Restraint | Which actions are prohibited, what is in scope, and when the agent must stop | Negative, boundary, termination |
+| Requirement family | Constraints | Types | What a reviewer checks |
+| --- | ---: | --- | --- |
+| **Deliverable** | 1,478 | Content, format, coverage | Does the output contain every required item in the specified form? |
+| **Procedure** | 390 | Step, evidence, tool | Did the agent follow the required sequence, support its claims, and use the specified tools? |
+| **Restraint** | 326 | Negative, boundary, termination | Did the agent avoid prohibited actions, stay within scope, and stop at the required point? |
 
-For example, the capture-triage skill requires a date stamp on each routed task and restricts the scan to the top level of the inbox. A reviewer can check the dates in the daily note. Checking the scope of the scan also requires the tool log. [Skill instructions](complex-skills/006-capture-triage/SKILL.md) · [Scoring rules](complex-skills/006-capture-triage/SCORING.yaml) · [Mechanical checks](complex-skills/006-capture-triage/check.py)
+In the capture-triage skill, a reviewer can verify a task’s date stamp by reading the daily note. Determining whether the agent searched only the top level of the inbox also requires its tool log. [Skill instructions](complex-skills/006-capture-triage/SKILL.md) · [Scoring rules](complex-skills/006-capture-triage/SCORING.yaml) · [Mechanical checks](complex-skills/006-capture-triage/check.py)
 
-Each assessed requirement receives a pass or fail from a deterministic check, an LLM judge, or both. When both apply, both must pass. Overall adherence is the mean of the per-skill pass rates, so each skill carries equal weight. A separate judge assesses task success against the requested outcome.
+Each assessed requirement receives a pass or fail. When a requirement has both a deterministic check and an LLM judgment, both must pass. **Overall adherence** averages the pass rates of the 96 skills, giving each skill equal weight. A separate judge assesses task success against the task brief and a task-specific rubric.
 
-## What the paper found
+---
 
-The study evaluated six models across 11 model–harness configurations, with one run per configuration on each of the 96 tasks (**1,056 runs**).
+## 📊 Paper results
 
-- **A successful task can still miss most of the skill.** Of the 717 runs accepted by the task judge, 298 (41.6%) satisfied fewer than half of their assessed skill requirements.
-- **Procedure was the lowest-scoring family in all 11 configurations.** For example, GLM 5.2 running under Codex scored 57.4% on deliverable requirements and 43.8% on procedure.
-- **Explicit prohibitions were easier to follow than scope limits or stopping rules.** In every configuration, the score for avoiding forbidden actions exceeded the scores for staying within scope and stopping as instructed.
+The paper evaluates six models in two agent harnesses. Table 2 reports overall adherence for the 11 tested combinations, with one run per skill and configuration.
 
-Table 2 reports all 11 configurations. Section 4.3 and the go-to-market case study in the appendix examine the gap between task success and adherence. [Read the paper](paper/skillif.pdf)
+| Model | Codex | Claude Code |
+| --- | ---: | ---: |
+| Claude Opus 5 | 53.0% | 53.1% |
+| DeepSeek V4 Flash | 48.7% | **54.7%** |
+| GLM 5.2 | **54.3%** | 53.3% |
+| GPT-5.6 Luna | 48.8% | 49.3% |
+| Grok 4.5 | 40.7% | 42.1% |
+| Qwen 3.8-Max | — | 54.0% |
 
-## Explore the released scores
+Bold marks the highest observed score in each harness. Qwen 3.8-Max ran only under Claude Code.
 
-The public explorer contains nine requirement-type scores for seven configurations. Six of these configurations also appear in Table 2. The additional GLM-5.3-Flash row uses its first execution round. Each column averages over skills with assessed requirements of that type. [Compare configurations](https://mr5xiaojie.github.io/skillexperiment/) · [Download the CSV](results/configuration_scores.csv)
+- **Task success and skill adherence can diverge.** Of the 717 runs accepted by the task judge, 298 (41.6%) met fewer than half of their assessed skill requirements.
+- **Procedure had the lowest adherence in all 11 configurations.** For example, GLM 5.2 under Codex scored 57.4% on deliverables and 43.8% on procedure.
+- **Agents followed explicit prohibitions more consistently than scope limits or stopping rules.** This pattern held across all 11 configurations.
+
+## 📦 Released resources
+
+| Resource | What you can do with it |
+| --- | --- |
+| [Skill packages](complex-skills/) | Inspect skill instructions, supporting files, scoring rules, and checks. |
+| [Results explorer](https://mr5xiaojie.github.io/skillexperiment/) · [CSV](results/configuration_scores.csv) | Compare configurations across nine requirement types and download the scores. |
+| [Reference runner](runner_core.py) · [Judge](judge.py) | Connect your own tasks and agent CLI, then evaluate runs with a compatible evidence extractor. |
+
+The explorer covers **seven configurations**. Six also appear in the paper’s main table. The seventh, GLM-5.3-Flash under Claude Code, uses the first of three execution rounds. Each column averages over skills with assessed requirements of that type.
 
 <details>
-<summary>View the seven configurations and their scores</summary>
+<summary>View the released scores by requirement type</summary>
 
 | Model | Harness | Content | Format | Coverage | Step | Evidence | Tool | Negative | Boundary | Termination |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -51,9 +82,11 @@ The public explorer contains nine requirement-type scores for seven configuratio
 
 </details>
 
-## Use the repository
+---
 
-To browse the scores locally, run these commands with Python 3.10 or later, then open [localhost:8000](http://localhost:8000).
+## 🚀 Quick start
+
+Run the results explorer locally with Python 3.10 or later.
 
 ```sh
 git clone https://github.com/MR5xiaojie/skillexperiment.git
@@ -62,4 +95,4 @@ python scripts/build_site_data.py --check
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-To evaluate a new run, provide task inputs and configure an agent CLI. The reference judge also requires a compatible evidence extractor. The release includes skill packages, scoring rules, mechanical checks, and reference code. The original task inputs and full execution records are outside this release. [Runner setup](guides/running-experiments.md) · [Contribution guide](CONTRIBUTING.md)
+Open [localhost:8000](http://localhost:8000) to browse the checked-in scores. For a new evaluation, supply your own task inputs and configure the agent CLI and evidence extractor. The original task inputs and full run records are outside this release. [Runner setup](guides/running-experiments.md) · [Contribution guide](CONTRIBUTING.md)
