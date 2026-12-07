@@ -1,4 +1,4 @@
-name: Validate and publish results site
+name: Validate and publish SkillIF
 
 on:
   push:
@@ -24,17 +24,23 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.13'
-      - name: Test data validation
-        run: python -m unittest discover -s scripts -p 'test_*.py'
       - name: Check source and committed site data
         run: python scripts/build_site_data.py --check
       - name: Build site data
         run: python scripts/build_site_data.py
+      - name: Assemble Pages artifact
+        run: |
+          cp -R docs "$RUNNER_TEMP/skillif-pages"
+          install -D -m 644 paper/skillif.pdf "$RUNNER_TEMP/skillif-pages/paper/skillif.pdf"
+      - name: Test release data and assembled site
+        env:
+          SKILLIF_SITE_DIR: ${{ runner.temp }}/skillif-pages
+        run: python -m unittest discover -s scripts -p 'test_*.py'
       - name: Upload static site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: docs
+          path: ${{ runner.temp }}/skillif-pages
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

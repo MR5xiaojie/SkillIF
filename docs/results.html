@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Compare SkillIF adherence scores for seven model and harness configurations across nine requirement types.">
+  <title>Results explorer · SkillIF</title>
+  <link rel="canonical" href="https://mr5xiaojie.github.io/skillexperiment/results.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./results.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to results</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="wordmark" href="./"><span class="brand-icon" aria-hidden="true"></span>SkillIF</a>
+      <nav aria-label="Primary"><a href="./#method">Method</a><a href="./skills.html">Skills</a><a href="./results.html" aria-current="page">Results</a><a class="nav-github" href="https://github.com/MR5xiaojie/skillexperiment">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="main" class="shell results-page">
+    <div class="results-intro">
+      <div>
+        <h1 class="display">Results explorer</h1>
+        <p>Compare nine requirement types across seven model–harness configurations on the same 96 skill–task pairs.</p>
+      </div>
+      <a class="results-download" href="./data/configuration_scores.csv" download="configuration_scores.csv">Download scores (CSV)</a>
+    </div>
+
+    <div class="results-controls" role="group" aria-label="Filter configurations">
+        <div class="results-field results-search">
+          <label for="model-search">Model</label>
+          <input id="model-search" type="search" placeholder="Search models" autocomplete="off" disabled>
+        </div>
+        <div class="results-field">
+          <label for="harness-filter">Harness</label>
+          <select id="harness-filter" disabled><option value="">All harnesses</option></select>
+        </div>
+        <button class="results-reset" type="button" id="reset-filters" disabled>Reset view</button>
+    </div>
+    <p id="result-count" role="status">Loading configurations…</p>
+    <p id="data-message" class="results-message" hidden></p>
+    <noscript><p class="results-message">The interactive explorer requires JavaScript. <a href="./data/configuration_scores.csv">Download the scores as CSV</a>.</p></noscript>
+
+    <section class="metric-panel" aria-labelledby="comparison-title">
+      <div class="metric-intro">
+        <h2 id="comparison-title">Compare one requirement</h2>
+        <div class="results-field">
+          <label for="metric-select">Requirement type</label>
+          <select id="metric-select" aria-describedby="metric-description" disabled><option value="content">Content</option></select>
+        </div>
+        <p id="metric-description"></p>
+      </div>
+      <div class="metric-plot">
+        <div class="metric-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+        <div id="metric-chart" role="list" aria-label="Content scores by configuration"></div>
+      </div>
+    </section>
+
+    <section class="scores-section" aria-labelledby="scores-title">
+      <div class="table-summary">
+        <h2 id="scores-title">Configuration scores</h2>
+        <span>Sort by selecting a column heading.</span>
+      </div>
+      <div class="scores-scroll" tabindex="0" role="region" aria-label="Configuration scores. Scroll horizontally to see all requirement types.">
+        <table id="scores-table">
+          <caption class="results-sr">Percentage of assessed skill requirements satisfied, by model and harness.</caption>
+          <colgroup span="2"></colgroup><colgroup span="3"></colgroup><colgroup span="3"></colgroup><colgroup span="3"></colgroup>
+          <thead>
+            <tr class="score-groups"><th scope="colgroup" colspan="2">Configuration</th><th scope="colgroup" colspan="3">Deliverable</th><th scope="colgroup" colspan="3">Procedure</th><th scope="colgroup" colspan="3">Restraint</th></tr>
+            <tr id="table-head"><th scope="col">Model</th><th scope="col">Harness</th></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <p class="results-scroll-note">Scroll the table horizontally to see all nine requirement types.</p>
+    </section>
+
+    <section class="score-notes" aria-labelledby="score-notes-title">
+      <h2 id="score-notes-title">How to read the scores</h2>
+      <div>
+        <p>For each skill, we calculate the share of requirements the agent satisfied within a given type. We then average across skills with assessed requirements of that type, giving each skill equal weight. Each configuration includes one run per skill.</p>
+        <p>The paper’s main table reports overall adherence for 11 configurations. Six of those configurations also appear here. The seventh release entry, GLM-5.3-Flash with Claude Code, uses the first of three independent execution rounds. <a href="https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf">Read the paper (PDF)</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-row"><a class="wordmark" href="./"><span class="brand-icon" aria-hidden="true"></span>SkillIF</a><nav aria-label="Footer"><a href="./skills.html">Skill catalog</a><a href="./results.html">Results explorer</a><a href="https://github.com/MR5xiaojie/skillexperiment">Repository</a></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Browse 96 SkillIF benchmark skills across ten application domains and inspect each skill's instructions, scoring rubric, and checker.">
+  <title>Skill catalog · SkillIF</title>
+  <link rel="canonical" href="https://mr5xiaojie.github.io/skillexperiment/skills.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="skills.css">
+  <script src="skills.js" defer></script>
+</head>
+<body>
+  <a class="catalog-skip" href="#catalog-main">Skip to catalog</a>
+  <header class="site-header"><div class="shell nav-shell"><a class="wordmark" href="./"><span class="brand-icon" aria-hidden="true"></span>SkillIF</a><nav aria-label="Primary"><a href="./#method">Method</a><a href="./skills.html" aria-current="page">Skills</a><a href="./results.html">Results</a><a class="nav-github" href="https://github.com/MR5xiaojie/skillexperiment">GitHub</a></nav></div></header>
+  <main id="catalog-main" class="shell catalog-page">
+    <header class="catalog-intro">
+      <h1>Skill catalog</h1>
+      <p>Browse the 96 skills in the benchmark. Open a skill’s instructions, scoring rubric, or checker to see what the agent was asked to follow and how its work was assessed.</p>
+    </header>
+    <form id="catalog-filters" class="catalog-filters" role="search" aria-label="Filter skills">
+      <div class="catalog-field">
+        <label for="skill-search">Search skills</label>
+        <div class="catalog-input-wrap"><span class="catalog-search-icon" aria-hidden="true"></span><input id="skill-search" type="search" placeholder="Search by name, ID, or keyword" autocomplete="off"></div>
+      </div>
+      <div class="catalog-field">
+        <label for="skill-domain">Application domain</label>
+        <select id="skill-domain"><option value="">All domains</option></select>
+      </div>
+    </form>
+    <section aria-label="Matching skill packages" class="catalog-results">
+      <div class="catalog-controls"><p id="catalog-status" role="status" aria-atomic="true">Loading skills…</p><button type="button" id="catalog-reset" hidden>Clear filters</button></div>
+      <ul id="skill-list" class="skill-list"></ul>
+      <p id="catalog-empty" hidden>Try another keyword or choose a different domain.</p>
+      <button type="button" class="catalog-more" id="catalog-more" aria-controls="skill-list" hidden>Show more skills</button>
+    </section>
+    <noscript><p>JavaScript powers the catalog filters. <a href="https://github.com/MR5xiaojie/skillexperiment/tree/main/complex-skills">Browse all skill packages on GitHub.</a></p></noscript>
+  </main>
+  <footer class="site-footer"><div class="shell footer-row"><a class="wordmark" href="./"><span class="brand-icon" aria-hidden="true"></span>SkillIF</a><nav aria-label="Footer"><a href="./skills.html">Skill catalog</a><a href="./results.html">Results explorer</a><a href="https://github.com/MR5xiaojie/skillexperiment">Repository</a></nav></div></footer>
+</body>
+</html>

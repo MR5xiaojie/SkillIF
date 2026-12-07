@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use SkillIF in your research, please cite the accompanying paper."
+title: "SkillIF: Do Agents Follow Their Skills?"
+repository-code: "https://github.com/MR5xiaojie/skillexperiment"
+authors:
+  - given-names: Jinhang
+    family-names: Feng
+  - given-names: Yirong
+    family-names: Zeng
+  - given-names: Shen
+    family-names: You
+  - given-names: Yufei
+    family-names: Liu
+  - given-names: Yutai
+    family-names: Hou
+  - given-names: Yuxian
+    family-names: Wang
+  - given-names: Wu
+    family-names: Ning
+  - family-names: WangXu
+  - given-names: Tao
+    family-names: Ye
+  - given-names: Dandan
+    family-names: Tu
+preferred-citation:
+  type: article
+  title: "SkillIF: Do Agents Follow Their Skills?"
+  url: "https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf"
+  authors:
+    - given-names: Jinhang
+      family-names: Feng
+    - given-names: Yirong
+      family-names: Zeng
+    - given-names: Shen
+      family-names: You
+    - given-names: Yufei
+      family-names: Liu
+    - given-names: Yutai
+      family-names: Hou
+    - given-names: Yuxian
+      family-names: Wang
+    - given-names: Wu
+      family-names: Ning
+    - family-names: WangXu
+    - given-names: Tao
+      family-names: Ye
+    - given-names: Dandan
+      family-names: Tu

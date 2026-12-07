@@ -1,0 +1,98 @@
+.catalog-skip {
+  position: absolute;
+  z-index: 20;
+  top: 0.6rem;
+  left: 1rem;
+  padding: 0.55rem 1rem;
+  transform: translateY(-180%);
+  background: var(--paper);
+  color: var(--ink);
+}
+.catalog-skip:focus { transform: none; }
+.catalog-page { padding-block: clamp(2.8rem, 6vw, 5.3rem) 5rem; }
+.catalog-intro h1 {
+  margin: 0 0 1rem;
+  font: 500 clamp(2.7rem, 5.3vw, 5rem)/1.03 Georgia, serif;
+  letter-spacing: -0.05em;
+}
+.catalog-intro p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.16rem);
+  line-height: 1.6;
+}
+.catalog-filters {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: 1.3rem clamp(1rem, 2vw, 1.6rem) 1.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: var(--soft);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1rem 1.3rem;
+}
+.catalog-field { min-width: 0; }
+.catalog-field label { display: block; margin-bottom: 0.36rem; font-size: .85rem; font-weight: 650; }
+.catalog-input-wrap { position: relative; }
+.catalog-field input, .catalog-field select {
+  border: 1px solid var(--muted);
+  border-radius: .3rem;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: .55rem .8rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.catalog-field input { padding-left: 2.35rem; }
+.catalog-search-icon {
+  position: absolute; top: 50%; left: .9rem; margin-top: -.49rem;
+  width: .82rem; height: .82rem; border: 1.6px solid var(--muted); border-radius: 50%; pointer-events: none;
+}
+.catalog-search-icon::after {
+  content: ""; position: absolute; width: .44rem; height: 1.6px; right: -.33rem; bottom: -.13rem;
+  background: var(--muted); transform: rotate(46deg);
+}
+.catalog-page :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.catalog-field input::placeholder { color: var(--muted); opacity: 1; }
+.catalog-controls { display: flex; align-items: center; justify-content: space-between; gap: .8rem; min-height: 4rem; padding-block: .5rem; }
+.catalog-controls p { margin: 0; font-size: .9rem; color: var(--muted); }
+.catalog-controls button {
+  background: none; border: 0; color: var(--accent); font: inherit; font-size: .9rem;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 2.5rem;
+}
+.skill-list { margin: 0; padding: 0; list-style: none; }
+.skill-row { border-top: 1px solid var(--line); padding: 1.35rem 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 21%) minmax(12rem, 18%); align-items: start; gap: .8rem 1.4rem; }
+.skill-row:last-child { border-bottom: 1px solid var(--line); }
+.skill-name { margin: 0; font: 500 clamp(1.15rem, 1.7vw, 1.4rem)/1.2 Georgia, serif; }
+.skill-name a { color: var(--ink); }
+.skill-name a:hover { text-decoration: underline; text-underline-offset: .16em; }
+.skill-description { margin: .45rem 0 0; color: var(--muted); line-height: 1.5; font-size: .94rem; max-width: 66ch; }
+.skill-meta { display: grid; gap: .18rem; font-size: .89rem; }
+.skill-id { font: 0.74rem/1.4 ui-monospace, Consolas, monospace; letter-spacing: .02em; color: var(--muted); }
+.skill-links { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: flex-end; }
+.skill-links a { color: var(--accent); font-size: .88rem; text-decoration: underline; text-underline-offset: .16rem; padding-block: .17rem; }
+#catalog-empty { margin: 0; border-block: 1px solid var(--line); padding: 2rem 0; color: var(--muted); }
+.catalog-more {
+  display: block; margin: 1.7rem auto 0; padding: .65rem 1.3rem; min-height: 2.8rem;
+  border: 1px solid var(--accent); border-radius: .3rem; background: transparent; color: var(--accent);
+  font-family: inherit; font-size: .92rem; font-weight: 600; line-height: 1.4; cursor: pointer;
+}
+.catalog-more:hover { background: var(--soft); }
+.catalog-page [hidden] { display: none; }
+@media (max-width: 790px) {
+  .skill-row { grid-template-columns: minmax(0, 1fr) minmax(8rem, 30%); }
+  .skill-links { justify-content: flex-start; grid-column: 1 / -1; }
+}
+@media (max-width: 580px) {
+  .catalog-filters { grid-template-columns: 1fr; }
+  .skill-row { display: flex; flex-direction: column; gap: .65rem; }
+  .skill-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .skill-links { gap: 1.2rem; }
+  .skill-links a { padding-block: .45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

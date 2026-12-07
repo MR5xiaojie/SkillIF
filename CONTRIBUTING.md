@@ -2,15 +2,17 @@
 
 Small, specific changes are welcome: a clearer explanation, a broken link fixed, or a score that can be traced to its execution records.
 
-## Work on the viewer
+## Work on the research site
 
-The viewer lives in `docs/` and uses plain HTML, CSS, and JavaScript. Serve it from the repository root:
+The homepage, skill catalog, and results explorer live in `docs/` and use plain HTML, CSS, and JavaScript. Serve them from the repository root.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open `http://localhost:8000`. Check both a desktop-sized window and a narrow mobile layout. Search, harness filtering, sorting, metric selection, and CSV download should remain usable with a keyboard.
+Open `http://localhost:8000`. On `skills.html`, check keyword search, domain filtering, and opening a package’s rubric. On `results.html`, check sorting, harness filtering, metric selection, and CSV download. Try each page at a narrow mobile width and use a keyboard to reach its controls.
+
+Keep skill IDs and domain assignments in `docs/data/skills.json` aligned with the evaluated packages. Run the tests below after updating the catalog. The Pages workflow stages the canonical `paper/skillif.pdf` alongside the static site during deployment.
 
 ## Change results
 
@@ -32,7 +34,7 @@ python scripts/build_site_data.py --check
 python -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-Update the README table as well. Review the generated diff to make sure the same values appear in the table, JSON, and downloadable CSV.
+Update the released-score tables in the README as well. Compare those values with the generated JSON and downloadable CSV. The homepage’s overall-adherence table comes from Table 2 of the paper and has a different set of configurations.
 
 ## Change a skill or check
 

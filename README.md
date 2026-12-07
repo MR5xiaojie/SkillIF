@@ -6,7 +6,7 @@
 
 **96 skills** · [**10 domains**](https://mr5xiaojie.github.io/skillexperiment/assets/skill-domains.svg) · **2,194 constraints** · **1,056 runs**
 
-[Paper (PDF)](paper/skillif.pdf) · [Results explorer](https://mr5xiaojie.github.io/skillexperiment/) · [Skills](complex-skills/) · [Scores (CSV)](results/configuration_scores.csv)
+[Project site](https://mr5xiaojie.github.io/skillexperiment/) · [Paper (PDF)](https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf) · [Results explorer](https://mr5xiaojie.github.io/skillexperiment/results.html) · [Skill catalog](https://mr5xiaojie.github.io/skillexperiment/skills.html)
 
 </div>
 
@@ -66,7 +66,7 @@ Bold marks the highest observed score in each harness. The six leading configura
 
 ## 📦 Released scores
 
-The explorer and CSV contain **seven configurations**. Six also appear in Table 2. The additional GLM-5.3-Flash result under Claude Code comes from the first of three execution rounds. Each percentage below averages per-skill pass rates for skills with at least one assessed requirement of the named type. [Open the explorer](https://mr5xiaojie.github.io/skillexperiment/) · [Get the CSV](results/configuration_scores.csv)
+The explorer and CSV contain **seven configurations**. Six also appear in Table 2. The additional GLM-5.3-Flash result under Claude Code comes from the first of three execution rounds. Each percentage below averages per-skill pass rates for skills with at least one assessed requirement of the named type. [Open the explorer](https://mr5xiaojie.github.io/skillexperiment/results.html) · [Get the CSV](results/configuration_scores.csv)
 
 <details>
 <summary>Claude Opus 5</summary>
@@ -140,7 +140,7 @@ The explorer and CSV contain **seven configurations**. Six also appear in Table 
 
 ## 🚀 Quick start
 
-**Browse the results locally.** Serve the checked-in scores with Python 3.10 or later.
+**Run the research site locally.** Serve the project homepage, skill catalog, and results explorer with Python 3.10 or later.
 
 ```sh
 git clone https://github.com/MR5xiaojie/skillexperiment.git
@@ -149,12 +149,12 @@ python scripts/build_site_data.py --check
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [localhost:8000](http://localhost:8000).
+Open the [homepage](http://localhost:8000), [skill catalog](http://localhost:8000/skills.html), or [results explorer](http://localhost:8000/results.html).
 
 **Evaluate a skill.** Choose one of the 96 skill packages, add your brief as `task/task.txt`, and place its input files alongside it. Use the runner’s `--dry-run` option to confirm it finds the task. Execution requires an authenticated agent CLI, and judging requires a compatible evidence extractor. The original task inputs and full execution records are outside this release. [Runner setup](guides/running-experiments.md#check-task-discovery-first) · [Runner CLI](runner_retrigger.py) · [Judge](judge.py) · [Contribution guide](CONTRIBUTING.md)
 
 ## 📄 Paper
 
-[*SkillIF: Do Agents Follow Their Skills?* (PDF)](paper/skillif.pdf)
+[*SkillIF: Do Agents Follow Their Skills?* (PDF)](https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf) · [Citation metadata](CITATION.cff)
 
 Jinhang Feng, Yirong Zeng, Shen You, Yufei Liu, Yutai Hou, Yuxian Wang, Wu Ning, WangXu, Tao Ye, and Dandan Tu.

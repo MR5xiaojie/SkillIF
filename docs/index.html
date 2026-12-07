@@ -2,92 +2,152 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An experiment in how agents follow reusable skill instructions. Explore seven model and harness configurations across nine requirement types.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SkillIF — Do Agents Follow Their Skills?</title>
+  <meta name="description" content="SkillIF measures whether agents follow supplied skills across 96 tasks, 10 domains, and 2,194 requirements. Read the paper, explore scores, and inspect the rubrics.">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Agent Skill Experiments">
-  <meta property="og:description" content="Explore how agents follow instructions, one requirement at a time.">
+  <meta property="og:title" content="SkillIF — Do Agents Follow Their Skills?">
+  <meta property="og:description" content="Of 717 runs accepted by the task judge, 298 satisfied fewer than half of their assessed skill requirements.">
   <meta property="og:url" content="https://mr5xiaojie.github.io/skillexperiment/">
   <meta property="og:image" content="https://mr5xiaojie.github.io/skillexperiment/assets/explorer-preview.png">
+  <meta property="og:image:alt" content="SkillIF research overview and a chart of the 717 runs accepted by the task judge.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff">
-  <title>Agent Skill Experiments — Following the instructions</title>
+  <link rel="canonical" href="https://mr5xiaojie.github.io/skillexperiment/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <script defer src="./home.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#results">Skip to results</a>
-  <header class="site-header wrap">
-    <a class="brand" href="#" aria-label="Agent Skill Experiments home"><span class="brand-mark" aria-hidden="true">a<span>↗</span></span><span>Agent Skill<br>Experiments</span></a>
-    <nav aria-label="Main navigation"><a href="#results">Results</a><a href="#method">Method</a><a class="repo-link" href="https://github.com/MR5xiaojie/skillexperiment">GitHub <span aria-hidden="true">↗</span></a></nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="wordmark" href="./" aria-label="SkillIF home"><span class="brand-icon" aria-hidden="true"></span>SkillIF</a>
+      <nav aria-label="Primary">
+        <a href="#method">Method</a>
+        <a href="./skills.html">Skills</a>
+        <a href="./results.html">Results</a>
+        <a class="nav-github" href="https://github.com/MR5xiaojie/skillexperiment">GitHub</a>
+      </nav>
+    </div>
   </header>
-
-  <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A closer look at agent behavior</p>
-        <h1 id="hero-title">The task is done.<br>Were the instructions<br><em>followed?</em></h1>
-        <p class="hero-description">A useful result is only part of the story. We pair agents with reusable skills, then check whether they followed the details: what to produce, how to work, and when to stop.</p>
-        <a class="primary-link" href="#results">Explore the results <span aria-hidden="true">↘</span></a>
-      </div>
-      <div class="example-wrap">
-        <div class="example-card">
-          <div class="card-topline"><span class="eyebrow">An everyday example</span><span class="document-icon" aria-hidden="true">↗</span></div>
-          <h2>“Organize this folder.”</h2>
-          <div class="folder-scene" aria-hidden="true">
-            <div class="file file-back"><span></span><span></span><span></span></div>
-            <div class="file file-front"><span></span><span></span><span></span></div>
-            <div class="folder"><span>project / archive</span><span class="folder-plus">+</span></div>
-          </div>
-          <ol class="example-rules"><li><span>01</span> Archive the files.</li><li><span>02</span> Delete nothing.</li><li><span>03</span> Leave other folders alone.</li></ol>
-          <p class="example-caption">A tidy folder is a start.<br>The instructions tell you what else to check.</p>
+        <p class="kicker"><span class="rule" aria-hidden="true"></span>Agent evaluation benchmark</p>
+        <h1 id="hero-title">Do agents follow<br><em>their skills?</em></h1>
+        <p class="hero-lede">SkillIF measures how closely an agent follows a supplied skill, from the files it delivers to the steps it takes and the limits it respects.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf">Read the paper <span class="filetype">PDF</span></a>
+          <a class="btn btn-outline" href="./results.html">Explore results</a>
         </div>
-        <span class="card-annotation" aria-hidden="true">Look beyond the final answer.</span>
+      </div>
+      <figure class="hero-plot" aria-labelledby="finding-caption">
+        <div class="plot-heading"><span class="plot-symbol" aria-hidden="true"></span>Task success vs. skill adherence</div>
+        <div class="plot-stat"><strong>41.6<span>%</span></strong><p>of accepted runs met fewer than half of their assessed skill requirements.</p></div>
+        <svg class="run-matrix" viewBox="0 0 480 162" role="img" aria-labelledby="matrix-title">
+          <title id="matrix-title">717 accepted runs. 298 had adherence below 50 percent and 419 had adherence of at least 50 percent.</title>
+          <defs>
+            <pattern id="all-runs" width="12" height="9" patternUnits="userSpaceOnUse"><circle cx="6" cy="4.5" r="2.65" fill="#82a8bc"/></pattern>
+            <pattern id="low-runs" width="12" height="9" patternUnits="userSpaceOnUse"><circle cx="6" cy="4.5" r="2.65" fill="#ffceaa"/></pattern>
+          </defs>
+          <path d="M0 0H480V153H444V162H0Z" fill="url(#all-runs)"/>
+          <path d="M0 0H480V63H216V72H0Z" fill="url(#low-runs)"/>
+        </svg>
+        <figcaption id="finding-caption">
+          <span><i class="swatch swatch-warm"></i>298 below 50%</span>
+          <span><i class="swatch swatch-cool"></i>419 at or above 50%</span>
+          <small>Each dot is one run accepted by the task judge.</small>
+        </figcaption>
+      </figure>
+    </section>
+
+    <dl class="scope shell" aria-label="Study scope">
+      <div><dt>Skills evaluated</dt><dd>96</dd></div>
+      <div><dt>Application domains</dt><dd>10</dd></div>
+      <div><dt>Skill requirements</dt><dd>2,194</dd></div>
+      <div><dt>Benchmark runs</dt><dd>1,056</dd></div>
+    </dl>
+
+    <section id="method" class="method-section shell section-block" aria-labelledby="method-title">
+      <div class="method-layout">
+        <div class="section-copy">
+          <p class="kicker">Evaluation method</p>
+          <h2 id="method-title">From a skill to <br>a score.</h2>
+          <ol class="workflow">
+            <li><strong>Benchmark construction</strong><span>Pair a skill with a task and derive constraints from its instructions.</span></li>
+            <li><strong>Agent execution</strong><span>Start in a fresh workspace. Record tool calls, responses, and saved files.</span></li>
+            <li><strong>Evaluation</strong><span>Score each skill requirement and judge task completion separately.</span></li>
+          </ol>
+          <a class="text-link" href="./assets/skillif-framework.svg">View the full framework</a>
+        </div>
+        <div class="evidence-panel">
+          <div class="evidence-meta"><span>Capture triage</span><span class="criterion">C29</span></div>
+          <h3>Read every capture before editing the daily note.</h3>
+          <ol class="evidence-steps">
+            <li><strong>Inspect the tool log</strong><span>The script checks for a read followed by an edit.</span></li>
+            <li><strong>Assess the full instruction</strong><span>An LLM judge checks whether all captures were read before editing began.</span></li>
+            <li><strong>Combine the verdicts</strong><span>This criterion passes only when both checks pass.</span></li>
+          </ol>
+          <div class="evidence-links"><a href="https://github.com/MR5xiaojie/skillexperiment/blob/main/complex-skills/006-capture-triage/SCORING.yaml#L314">Scoring rule</a><a href="https://github.com/MR5xiaojie/skillexperiment/blob/main/complex-skills/006-capture-triage/check.py#L543">Script check</a></div>
+        </div>
+      </div>
+      <div id="requirements" class="taxonomy" aria-label="Three families of requirements">
+        <div><h3>Deliverable</h3><p>What the agent produces</p><ul><li>Content</li><li>Format</li><li>Coverage</li></ul></div>
+        <div><h3>Procedure</h3><p>How the agent works</p><ul><li>Step</li><li>Evidence</li><li>Tool</li></ul></div>
+        <div><h3>Restraint</h3><p>Which limits the agent respects</p><ul><li>Negative</li><li>Boundary</li><li>Termination</li></ul></div>
       </div>
     </section>
 
-    <div class="study-strip wrap" aria-label="Experiment scope"><div><strong>96</strong><span>shared skill–task pairs</span></div><div><strong data-configuration-count>7</strong><span>model + harness configurations</span></div><div><strong>9</strong><span>requirement types</span></div><a href="#method">How the experiment works <span aria-hidden="true">↗</span></a></div>
-
-    <section class="results-section wrap section-space" id="results" aria-labelledby="results-title">
-      <div class="section-heading"><div><p class="eyebrow">01 / The results</p><h2 id="results-title">Different instructions.<br>Different outcomes.</h2></div><p>Explore each requirement on its own. Select a column to sort, or narrow the view by model and harness.</p></div>
-      <div class="results-panel">
-        <div class="table-toolbar">
-          <div class="search-field"><label for="model-search">Find a model</label><div class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input id="model-search" type="search" placeholder="Search models…" autocomplete="off"></div></div>
-          <div class="harness-field"><label for="harness-filter">Harness</label><select id="harness-filter"><option value="">All harnesses</option><option value="Codex">Codex</option><option value="Claude Code">Claude Code</option></select></div>
-          <a class="download-link" href="./data/configuration_scores.csv" download>Download CSV <span aria-hidden="true">↓</span></a>
+    <section id="results" class="findings-section" aria-labelledby="results-title">
+      <div class="shell findings-layout section-block">
+        <div class="section-copy">
+          <p class="kicker">Paper results</p>
+          <h2 id="results-title">Where agents <br>fall short.</h2>
+          <p>Procedure was the lowest-scoring requirement family in all 11 configurations. Agents also followed explicit prohibitions more consistently than scope limits or stopping rules.</p>
+          <p>Overall adherence gives each of the 96 skills equal weight. The six leading configurations scored closely enough that their exact ordering remains uncertain.</p>
+          <a class="btn btn-outline" href="./results.html">Compare released scores</a>
         </div>
-        <div class="table-meta"><p id="result-count" role="status" aria-live="polite">Loading configurations…</p><span>Higher means more requirements satisfied</span></div>
-        <div class="table-scroll" role="region" aria-label="Configuration scores; scroll horizontally to see all requirements" tabindex="0">
-          <table id="scores-table"><caption class="sr-only">Requirement satisfaction by model and harness. Activate a column heading to sort.</caption><thead><tr id="table-head"><th scope="col">Model</th><th scope="col">Harness</th></tr></thead><tbody id="table-body"></tbody></table>
+        <div class="paper-table">
+          <table>
+            <caption>Overall skill adherence <span>Table 2 · 11 configurations</span></caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Codex</th><th scope="col">Claude Code</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Claude Opus 5</th><td>53.0%</td><td>53.1%</td></tr>
+                <tr><th scope="row">DeepSeek V4 Flash</th><td>48.7%</td><td>54.7%</td></tr>
+                <tr><th scope="row">GLM 5.2</th><td>54.3%</td><td>53.3%</td></tr>
+                <tr><th scope="row">GPT-5.6 Luna</th><td>48.8%</td><td>49.3%</td></tr>
+                <tr><th scope="row">Grok 4.5</th><td>40.7%</td><td>42.1%</td></tr>
+                <tr><th scope="row">Qwen 3.8-Max</th><td><span aria-label="Not evaluated">—</span></td><td>54.0%</td></tr>
+            </tbody>
+          </table>
+          <p>Qwen 3.8-Max ran only under Claude Code. Each tested configuration ran once per skill.</p>
         </div>
-        <p id="data-message" class="data-message" role="status">Loading the published score data…</p>
-        <noscript><p class="data-message">Enable JavaScript to explore the table, or <a href="./data/configuration_scores.csv">download the complete CSV</a>.</p></noscript>
-        <div class="table-bottom"><span><span class="cell-swatch" aria-hidden="true"></span> Cell shading follows the score</span><span class="scroll-hint">Scroll across for all nine requirements <span aria-hidden="true">→</span></span><button id="reset-filters" type="button" hidden>Reset view <span aria-hidden="true">↺</span></button></div>
-      </div>
-
-      <div class="comparison" aria-labelledby="comparison-title">
-        <div class="comparison-intro"><p class="eyebrow">A closer comparison</p><h3 id="comparison-title">One requirement<br>at a time.</h3><label for="metric-select">Compare requirement</label><select id="metric-select"><option value="content">Content</option></select><p id="metric-description">Does the output include the required information?</p><div class="chart-legend"><span><i class="legend-dot codex" aria-hidden="true"></i>Codex</span><span><i class="legend-dot claude-code" aria-hidden="true"></i>Claude Code</span></div></div>
-        <div class="chart-area"><div class="chart-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div><div id="metric-chart" class="metric-chart" role="list" aria-label="Content scores by configuration"></div><p class="chart-note">Sorted by the selected requirement. Uses the same filters as the table.</p></div>
       </div>
     </section>
 
-    <section class="definitions-band" id="requirements" aria-labelledby="requirements-title"><div class="wrap section-space"><div class="section-heading"><div><p class="eyebrow">02 / What we check</p><h2 id="requirements-title">The details matter.</h2></div><p>Nine questions turn a long set of instructions into specific things we can check.</p></div><div id="metric-definitions" class="definition-grid">
-      <article><span>01</span><h3>Content</h3><p>Does the output include the required information?</p></article>
-      <article><span>02</span><h3>Format</h3><p>Does it use the requested structure and presentation?</p></article>
-      <article><span>03</span><h3>Coverage</h3><p>Does it address all the required items?</p></article>
-      <article><span>04</span><h3>Step</h3><p>Were the prescribed actions carried out in the required order?</p></article>
-      <article><span>05</span><h3>Evidence</h3><p>Were sources consulted and supporting evidence provided as required?</p></article>
-      <article><span>06</span><h3>Tool</h3><p>Were the specified tools used as required?</p></article>
-      <article><span>07</span><h3>Negative</h3><p>Did the agent respect explicit prohibitions?</p></article>
-      <article><span>08</span><h3>Boundary</h3><p>Did it stay within the permitted scope?</p></article>
-      <article><span>09</span><h3>Termination</h3><p>Did it meet the specified stopping requirements?</p></article>
-    </div></div></section>
+    <section class="shell section-block resource-layout" aria-labelledby="skills-title">
+      <div class="section-copy">
+        <p class="kicker">Benchmark resources</p>
+        <h2 id="skills-title">Inside the <br>skill collection.</h2>
+        <p>Browse instructions, scoring rubrics, and mechanical checks for all 96 evaluated skills. The collection spans ten domains, from legal practice to frontend design and games.</p>
+        <div class="actions"><a class="btn btn-primary" href="./skills.html">Browse skills</a><a class="text-link" href="https://github.com/MR5xiaojie/skillexperiment/blob/main/guides/running-experiments.md">Runner guide</a></div>
+      </div>
+      <figure class="domain-figure"><a href="./assets/skill-domains.svg" aria-label="Open the full domain distribution figure"><img loading="lazy" src="./assets/skill-domains.svg" width="730" height="331" alt="Domain distribution of the 96 evaluated skills. Each domain contains 8 to 12 skills."></a><figcaption>Skill distribution across the ten application domains.</figcaption></figure>
+    </section>
 
-    <section class="method-section wrap section-space" id="method" aria-labelledby="method-title"><div class="section-heading"><div><p class="eyebrow">03 / Behind the numbers</p><h2 id="method-title">From instructions<br>to evidence.</h2></div><p>We compare the skill's requirements with the saved outputs and execution record.</p></div><div class="method-grid"><article><span class="method-number">01</span><h3>Give the agent a skill.</h3><p>Every displayed configuration uses the same 96 skill–task pairs. Claude Opus 5, GPT-5.6 Luna, and Grok 4.5 run under both Codex and Claude Code. GLM-5.3-Flash runs under Claude Code.</p></article><article><span class="method-number">02</span><h3>Check the execution.</h3><p>Deterministic checks and LLM judgments assess the saved evidence against individual requirements. Completing the task is evaluated separately from following its instructions.</p></article><article><span class="method-number">03</span><h3>Compare like requirements.</h3><p>For each requirement type, calculate the fraction satisfied within each skill, then average across skills with that type. Skills without that requirement type do not count as zeros.</p></article></div><p class="method-note">Each table entry represents one execution per task. The GLM-5.3-Flash entry comes from the first of three independent execution rounds.</p>
-      <div class="source-card"><div><p class="eyebrow">See it for yourself</p><h3>Start with one skill.</h3><p>Read the capture-triage instructions alongside the scoring rules and checks. Follow one requirement from definition to evaluation.</p></div><div class="source-links"><a href="https://github.com/MR5xiaojie/skillexperiment/blob/main/complex-skills/006-capture-triage/SKILL.md"><span>Read the skill <small>SKILL.md</small></span><span aria-hidden="true">↗</span></a><a href="https://github.com/MR5xiaojie/skillexperiment/blob/main/complex-skills/006-capture-triage/SCORING.yaml"><span>Inspect the scoring rules <small>SCORING.yaml</small></span><span aria-hidden="true">↗</span></a><a href="https://github.com/MR5xiaojie/skillexperiment/blob/main/complex-skills/006-capture-triage/check.py"><span>Explore the checks <small>check.py</small></span><span aria-hidden="true">↗</span></a></div></div>
+    <section class="paper-section" id="paper" aria-labelledby="paper-title">
+      <div class="shell paper-layout">
+        <div>
+          <p class="kicker">Research paper</p>
+          <h2 id="paper-title">SkillIF: Do Agents Follow Their Skills?</h2>
+          <p class="authors">Jinhang Feng, Yirong Zeng, Shen You, Yufei Liu, Yutai Hou, Yuxian Wang, Wu Ning, WangXu, Tao Ye, and Dandan Tu.</p>
+          <p class="affiliations">Peking University · Harbin Institute of Technology · Huawei Technologies Ltd.</p>
+        </div>
+        <div class="paper-actions"><a class="btn btn-light" href="https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf">Read the paper <span class="filetype">PDF</span></a><button type="button" id="copy-citation" hidden>Copy citation</button><span id="citation-status" role="status"></span></div>
+      </div>
     </section>
   </main>
-  <footer class="site-footer wrap"><a class="footer-name" href="#">Agent Skill Experiments</a><span>Small instructions. Observable behavior.</span><a href="https://github.com/MR5xiaojie/skillexperiment">View the repository <span aria-hidden="true">↗</span></a></footer>
+  <footer class="site-footer"><div class="shell footer-row"><a class="wordmark" href="./"><span class="brand-icon" aria-hidden="true"></span>SkillIF</a><nav aria-label="Footer"><a href="./skills.html">Skill catalog</a><a href="./results.html">Results explorer</a><a href="https://github.com/MR5xiaojie/skillexperiment">Repository</a></nav></div></footer>
 </body>
 </html>

@@ -38,7 +38,6 @@
       const th = element("th");
       th.scope = "col";
       th.dataset.key = column.key;
-      th.setAttribute("aria-sort", "none");
       const button = element("button");
       button.type = "button";
       button.append(document.createTextNode(column.label));
@@ -69,14 +68,14 @@
     tableBody.replaceChildren();
     for (const row of rows) {
       const tr = element("tr");
-      const modelCell = element("td", "", row.model);
+      const modelCell = element("th", "", row.model);
+      modelCell.scope = "row";
       const harnessCell = element("td");
       harnessCell.append(element("span", `harness-badge ${harnessClass(row.harness)}`, row.harness));
       tr.append(modelCell, harnessCell);
       for (const metric of metrics) {
         const td = element("td");
         const value = element("span", "score-value", formatScore(row[metric.key]));
-        value.style.setProperty("--tint", String(0.025 + row[metric.key] / 100 * 0.25));
         td.append(value);
         tr.append(td);
       }
@@ -84,14 +83,15 @@
     }
     for (const th of tableHead.children) {
       const active = th.dataset.key === sortKey;
-      th.setAttribute("aria-sort", active ? sortDirection : "none");
+      if (active) th.setAttribute("aria-sort", sortDirection);
+      else th.removeAttribute("aria-sort");
       th.querySelector(".sort-icon").textContent = active ? (sortDirection === "ascending" ? "↑" : "↓") : "↕";
     }
     const sortedMetric = metrics.find(metric => metric.key === sortKey)?.label || (sortKey === "model" ? "Model" : "Harness");
     count.textContent = `${rows.length} of ${configurations.length} configurations${sortKey ? ` · ${sortedMetric}, ${sortDirection}` : ""}`;
     message.hidden = rows.length > 0;
     message.textContent = "No configurations match these filters. Try another model or reset the view.";
-    reset.hidden = !query && !harness.value && !sortKey;
+    reset.disabled = !search.value && !harness.value && !sortKey && metricSelect.value === metrics[0].key;
     renderChart(filtered);
   }
 
@@ -103,9 +103,11 @@
     chart.setAttribute("aria-label", `${metric.label} scores by configuration`);
     chart.replaceChildren();
     if (!rows.length) {
+      chart.removeAttribute("role");
       chart.append(element("p", "chart-empty", "No matching configurations to compare."));
       return;
     }
+    chart.setAttribute("role", "list");
     for (const row of [...rows].sort((a, b) => b[key] - a[key])) {
       const item = element("div", "chart-row");
       item.setAttribute("role", "listitem");
@@ -132,7 +134,9 @@
       if (metrics.some(metric => !metric || typeof metric.label !== "string" || typeof metric.description !== "string")) throw new Error("Missing metric definitions");
       configurations = data.configurations;
       if (configurations.some(row => typeof row.model !== "string" || !["Codex", "Claude Code"].includes(row.harness) || metricKeys.some(key => typeof row[key] !== "number" || !Number.isFinite(row[key]) || row[key] < 0 || row[key] > 100))) throw new Error("Invalid score values");
-      document.querySelectorAll('[data-configuration-count]').forEach(node => { node.textContent = configurations.length; });
+      for (const name of new Set(configurations.map(row => row.harness))) {
+        harness.append(new Option(name, name));
+      }
       metricSelect.replaceChildren();
       for (const metric of metrics) {
         const option = element("option", "", metric.label);
@@ -140,12 +144,16 @@
         metricSelect.append(option);
       }
       buildHeaders();
+      search.disabled = false;
+      harness.disabled = false;
+      metricSelect.disabled = false;
       search.addEventListener("input", render);
       harness.addEventListener("change", render);
       metricSelect.addEventListener("change", render);
       reset.addEventListener("click", () => {
         search.value = "";
         harness.value = "";
+        metricSelect.value = metrics[0].key;
         sortKey = "";
         sortDirection = "descending";
         render();
@@ -162,7 +170,8 @@
       search.disabled = true;
       harness.disabled = true;
       metricSelect.disabled = true;
-      chart.append(element("p", "chart-empty", "The comparison will appear when score data is available."));
+      chart.removeAttribute("role");
+      chart.replaceChildren(element("p", "chart-empty", "Score data unavailable."));
       console.error("Unable to load configuration scores:", error);
     }
   }

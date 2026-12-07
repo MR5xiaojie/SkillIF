@@ -1,0 +1,578 @@
+[
+  {
+    "id": "006-capture-triage",
+    "domain": "Product & Project Management",
+    "title": "Capture triage",
+    "description": "Classify inbox notes by intent, route tasks and project updates, and preserve the original captures."
+  },
+  {
+    "id": "010-server-management",
+    "domain": "Software Dev & Tooling",
+    "title": "Server management",
+    "description": "Plan process supervision, health monitoring, recovery, and scaling for production servers."
+  },
+  {
+    "id": "013-kanchi-dividend-us-tax-accounting",
+    "domain": "Finance & Investment",
+    "title": "US dividend tax accounting",
+    "description": "Classify dividend income and identify the holding-period evidence needed for US tax reporting."
+  },
+  {
+    "id": "015-outreach-specialist",
+    "domain": "Marketing & Content",
+    "title": "Outreach messages",
+    "description": "Write personalized outreach messages and follow-ups for email and LinkedIn."
+  },
+  {
+    "id": "019-discovery-interviews-surveys",
+    "domain": "Product & Project Management",
+    "title": "Discovery interviews and surveys",
+    "description": "Design interviews and surveys to test product assumptions and identify unmet needs."
+  },
+  {
+    "id": "020-database-design",
+    "domain": "Data & Analytics",
+    "title": "Database design",
+    "description": "Design schemas and indexes and choose storage and ORM options for an application."
+  },
+  {
+    "id": "027-roadmap-backcast",
+    "domain": "Product & Project Management",
+    "title": "Roadmap backcasting",
+    "description": "Work backward from a target outcome to milestones, dependencies, and present-day decisions."
+  },
+  {
+    "id": "029-tpl-situacao-deployment-devops",
+    "domain": "Eng Process & QA",
+    "title": "Deployment pipelines",
+    "description": "Plan CI/CD environments, migration checks, rollout monitoring, and rollback."
+  },
+  {
+    "id": "031-tailwind-patterns",
+    "domain": "Frontend, Design & Games",
+    "title": "Tailwind CSS patterns",
+    "description": "Use design tokens and container queries to build responsive layouts in Tailwind CSS v4."
+  },
+  {
+    "id": "034-client-intake",
+    "domain": "Product & Project Management",
+    "title": "Client intake",
+    "description": "Summarize a legal intake interview, flag conflicts, and route the case for review."
+  },
+  {
+    "id": "037-brief-section-drafter",
+    "domain": "Legal Practice",
+    "title": "Legal brief drafting",
+    "description": "Draft a section of a brief with facts and authorities tied to the case theory."
+  },
+  {
+    "id": "042-forecast-premortem",
+    "domain": "Product & Project Management",
+    "title": "Forecast premortem",
+    "description": "Assume a prediction failed and work backward to identify failure modes and warning signs."
+  },
+  {
+    "id": "046-tpl-situacao-code-review-assistant",
+    "domain": "Eng Process & QA",
+    "title": "Code review",
+    "description": "Review changes for defects and maintainability and organize actionable feedback."
+  },
+  {
+    "id": "053-go-to-market-plan",
+    "domain": "Startup & Strategy",
+    "title": "Go-to-market planning",
+    "description": "Compare three customer-acquisition strategies against a startup's stage, product, and market."
+  },
+  {
+    "id": "056-schema-markup",
+    "domain": "Frontend, Design & Games",
+    "title": "Schema markup",
+    "description": "Audit structured data on a webpage and implement valid JSON-LD markup."
+  },
+  {
+    "id": "058-tpl-situacao-data-pipeline",
+    "domain": "Data & Analytics",
+    "title": "Data pipelines",
+    "description": "Design ingestion, transformation, reconciliation, and failure handling for batch or streaming data."
+  },
+  {
+    "id": "060-ux-audit-rethink",
+    "domain": "Frontend, Design & Games",
+    "title": "UX audit and redesign",
+    "description": "Evaluate usability and interaction problems and propose changes grounded in user needs."
+  },
+  {
+    "id": "061-web-games",
+    "domain": "Frontend, Design & Games",
+    "title": "Browser games",
+    "description": "Choose frameworks and rendering techniques and optimize gameplay in a browser."
+  },
+  {
+    "id": "062-plugin-settings",
+    "domain": "Software Dev & Tooling",
+    "title": "Plugin settings",
+    "description": "Store and read user-configurable settings for a Claude Code plugin."
+  },
+  {
+    "id": "064-ai-assessment-scale",
+    "domain": "Compliance & Governance",
+    "title": "AI contribution assessment",
+    "description": "Use the five-level AI Assessment Scale to document AI contributions to a software project."
+  },
+  {
+    "id": "065-startup-analyst",
+    "domain": "Startup & Strategy",
+    "title": "Startup analysis",
+    "description": "Estimate market size and examine competitors, growth assumptions, and positioning."
+  },
+  {
+    "id": "067-chronology",
+    "domain": "Legal Practice",
+    "title": "Case chronology",
+    "description": "Extract dated events from case materials, merge duplicates, and flag significant events."
+  },
+  {
+    "id": "069-demand-received",
+    "domain": "Legal Practice",
+    "title": "Inbound demand letters",
+    "description": "Triage a demand letter, check the matter portfolio, and lay out response options."
+  },
+  {
+    "id": "070-discover-important-function",
+    "domain": "Software Dev & Tooling",
+    "title": "Codebase navigation",
+    "description": "Identify important functions in a codebase and document where to inspect them."
+  },
+  {
+    "id": "071-don-norman-principles-audit",
+    "domain": "Frontend, Design & Games",
+    "title": "Norman design audit",
+    "description": "Evaluate an interface using Norman's principles, including affordances, signifiers, and feedback."
+  },
+  {
+    "id": "074-social-media-analyzer",
+    "domain": "Data & Analytics",
+    "title": "Social media analytics",
+    "description": "Calculate engagement and returns and compare campaign performance across platforms."
+  },
+  {
+    "id": "076-investor-brief-writer",
+    "domain": "Finance & Investment",
+    "title": "Investor briefs",
+    "description": "Turn a startup pitch and traction figures into an investor one-pager or email brief."
+  },
+  {
+    "id": "077-takedown",
+    "domain": "Legal Practice",
+    "title": "Copyright takedown notices",
+    "description": "Draft or assess a DMCA notice and prepare a counter-notice when appropriate."
+  },
+  {
+    "id": "080-ceo-advisor",
+    "domain": "Startup & Strategy",
+    "title": "Executive strategy",
+    "description": "Evaluate strategic decisions, organizational needs, and stakeholder priorities."
+  },
+  {
+    "id": "082-mobile-games",
+    "domain": "Frontend, Design & Games",
+    "title": "Mobile games",
+    "description": "Design touch controls and account for device performance, battery use, and store requirements."
+  },
+  {
+    "id": "086-ui-ux-pro-max",
+    "domain": "Frontend, Design & Games",
+    "title": "Interface design",
+    "description": "Choose typography, color, charts, and interface patterns for a product and its stack."
+  },
+  {
+    "id": "087-copy",
+    "domain": "Marketing & Content",
+    "title": "Startup landing page copy",
+    "description": "Use customer language and product positioning to write landing page copy."
+  },
+  {
+    "id": "096-nist-ai-rmf",
+    "domain": "Compliance & Governance",
+    "title": "NIST AI risk assessment",
+    "description": "Assess an AI system against the Govern, Map, Measure, and Manage functions of the NIST AI RMF."
+  },
+  {
+    "id": "097-portfolio",
+    "domain": "Finance & Investment",
+    "title": "IP portfolio management",
+    "description": "Track registrations, renewals, maintenance fees, and declarations for intellectual property."
+  },
+  {
+    "id": "099-tpl-situacao-acessibilidade-a11y",
+    "domain": "Eng Process & QA",
+    "title": "Accessibility remediation",
+    "description": "Audit keyboard navigation, focus, contrast, semantics, and screen-reader behavior."
+  },
+  {
+    "id": "108-fundraising",
+    "domain": "Finance & Investment",
+    "title": "Fundraising preparation",
+    "description": "Design a fundraising round and prepare a pitch narrative and investor outreach materials."
+  },
+  {
+    "id": "112-postmortem",
+    "domain": "Product & Project Management",
+    "title": "Incident postmortems",
+    "description": "Reconstruct an incident, identify contributing factors, and agree on preventive actions."
+  },
+  {
+    "id": "113-prioritization-effort-impact",
+    "domain": "Product & Project Management",
+    "title": "Effort and impact prioritization",
+    "description": "Rank backlog items by expected impact and implementation effort."
+  },
+  {
+    "id": "114-site-architecture",
+    "domain": "Frontend, Design & Games",
+    "title": "Website architecture",
+    "description": "Plan a site's URL hierarchy, navigation, and internal links."
+  },
+  {
+    "id": "115-tpl-situacao-ab-testing-implementacao",
+    "domain": "Eng Process & QA",
+    "title": "A/B test implementation",
+    "description": "Implement an experiment with assignment, guardrails, and a defined analysis plan."
+  },
+  {
+    "id": "116-tpl-situacao-sprint-planning-tecnico",
+    "domain": "Eng Process & QA",
+    "title": "Sprint planning",
+    "description": "Split features into vertical slices and plan capacity, acceptance criteria, and dependencies."
+  },
+  {
+    "id": "124-customer-feedback-analyzer",
+    "domain": "Product & Project Management",
+    "title": "Customer feedback analysis",
+    "description": "Combine feedback from multiple channels to identify recurring needs and feature requests."
+  },
+  {
+    "id": "127-policy-redraft",
+    "domain": "Compliance & Governance",
+    "title": "Policy redrafting",
+    "description": "Mark up an internal policy to address a documented regulatory gap."
+  },
+  {
+    "id": "129-stakeholders-org-design",
+    "domain": "Product & Project Management",
+    "title": "Organization and stakeholders",
+    "description": "Map stakeholders, responsibilities, and team boundaries when designing an organization."
+  },
+  {
+    "id": "146-tpl-situacao-testes-codigo-sem-testes",
+    "domain": "Eng Process & QA",
+    "title": "Tests for existing code",
+    "description": "Add tests to a codebase that lacks coverage and select cases that protect existing behavior."
+  },
+  {
+    "id": "148-signup-flow-cro",
+    "domain": "Marketing & Content",
+    "title": "Signup flow optimization",
+    "description": "Find friction in signup forms and design changes to improve completion."
+  },
+  {
+    "id": "150-copywriting",
+    "domain": "Marketing & Content",
+    "title": "Marketing copywriting",
+    "description": "Write and revise customer-facing copy for landing pages and other marketing pages."
+  },
+  {
+    "id": "151-i18n-localization",
+    "domain": "Frontend, Design & Games",
+    "title": "Internationalization and localization",
+    "description": "Organize translations and locale-specific formats for a multilingual application."
+  },
+  {
+    "id": "154-iso-42001-ai-governance",
+    "domain": "Compliance & Governance",
+    "title": "ISO 42001 governance",
+    "description": "Assess AI governance practices and prepare an organization for ISO 42001."
+  },
+  {
+    "id": "158-ab-test-setup",
+    "domain": "Data & Analytics",
+    "title": "A/B test planning",
+    "description": "Define an experiment's hypothesis, metrics, sample requirements, and stopping rules."
+  },
+  {
+    "id": "165-marketing-strategy-pmm",
+    "domain": "Marketing & Content",
+    "title": "Product marketing strategy",
+    "description": "Develop positioning, competitive differentiation, and messaging for a product launch."
+  },
+  {
+    "id": "176-polars",
+    "domain": "Data & Analytics",
+    "title": "Polars data analysis",
+    "description": "Use the Polars DataFrame library to transform and analyze datasets."
+  },
+  {
+    "id": "182-memo",
+    "domain": "Legal Practice",
+    "title": "Legal memo outline",
+    "description": "Build an IRAC case-analysis outline and flag research or reasoning the student must supply."
+  },
+  {
+    "id": "185-privilege-log-review",
+    "domain": "Legal Practice",
+    "title": "Privilege log review",
+    "description": "Review privilege log entries and flag uncertain classifications for an attorney."
+  },
+  {
+    "id": "188-free-tool-strategy",
+    "domain": "Startup & Strategy",
+    "title": "Free tool strategy",
+    "description": "Assess a free product tool as a way to attract users, leads, or search traffic."
+  },
+  {
+    "id": "193-game-audio",
+    "domain": "Frontend, Design & Games",
+    "title": "Game audio",
+    "description": "Design sound effects, music integration, and adaptive audio behavior in games."
+  },
+  {
+    "id": "194-radar-vital-signs",
+    "domain": "Data & Analytics",
+    "title": "Radar vital signs",
+    "description": "Estimate heart and breathing rates from raw short-range radar signals."
+  },
+  {
+    "id": "196-cold-email",
+    "domain": "Marketing & Content",
+    "title": "Cold email sequences",
+    "description": "Draft and revise B2B prospecting messages, follow-ups, and a closing email."
+  },
+  {
+    "id": "198-pricing-strategist",
+    "domain": "Finance & Investment",
+    "title": "Pricing design",
+    "description": "Build pricing options and tiers from business context and customer needs."
+  },
+  {
+    "id": "199-invention-intake",
+    "domain": "Legal Practice",
+    "title": "Invention intake",
+    "description": "Screen an invention disclosure for patentability, deadlines, and strategic value."
+  },
+  {
+    "id": "200-legal-writing",
+    "domain": "Legal Practice",
+    "title": "Legal writing feedback",
+    "description": "Review the organization, reasoning, clarity, and citations in a legal draft."
+  },
+  {
+    "id": "201-policy-diff",
+    "domain": "Compliance & Governance",
+    "title": "Regulatory policy comparison",
+    "description": "Compare a regulatory change with internal policies and identify the gaps."
+  },
+  {
+    "id": "212-written-consent",
+    "domain": "Compliance & Governance",
+    "title": "Board written consent",
+    "description": "Draft board or committee consents in house format using available precedents."
+  },
+  {
+    "id": "216-command-creator",
+    "domain": "Software Dev & Tooling",
+    "title": "Claude Code commands",
+    "description": "Create a slash command and specify its arguments, instructions, and available tools."
+  },
+  {
+    "id": "219-transaction-trace-analysis",
+    "domain": "Data & Analytics",
+    "title": "Transaction trace analysis",
+    "description": "Reconstruct transaction outcomes from timestamped records and distinguish evidence from inference."
+  },
+  {
+    "id": "221-amendment-history",
+    "domain": "Legal Practice",
+    "title": "Contract amendment history",
+    "description": "Trace how amendments changed a contract or a particular provision over time."
+  },
+  {
+    "id": "223-scientific-writing",
+    "domain": "Marketing & Content",
+    "title": "Scientific manuscript writing",
+    "description": "Develop a research outline into manuscript prose supported by sources."
+  },
+  {
+    "id": "224-churn-prevention",
+    "domain": "Marketing & Content",
+    "title": "Churn prevention",
+    "description": "Design cancellation flows, retention offers, exit surveys, and payment recovery."
+  },
+  {
+    "id": "226-diligence-issue-extraction",
+    "domain": "Compliance & Governance",
+    "title": "Due diligence findings",
+    "description": "Review data-room documents against materiality thresholds and write findings in house format."
+  },
+  {
+    "id": "228-enterprise-artifact-search",
+    "domain": "Data & Analytics",
+    "title": "Enterprise artifact search",
+    "description": "Trace evidence across documents, messages, meetings, and pull requests to answer a question."
+  },
+  {
+    "id": "229-exam-forecast",
+    "domain": "Data & Analytics",
+    "title": "Exam forecasting",
+    "description": "Analyze past exams for recurring topics, question formats, and instructor emphasis."
+  },
+  {
+    "id": "239-crafting-effective-readmes",
+    "domain": "Software Dev & Tooling",
+    "title": "README writing",
+    "description": "Draft a repository README around its intended audience and use cases."
+  },
+  {
+    "id": "240-design-doc",
+    "domain": "Eng Process & QA",
+    "title": "Software design documents",
+    "description": "Write or review an engineering design proposal, including alternatives and tradeoffs."
+  },
+  {
+    "id": "241-readme-i18n",
+    "domain": "Software Dev & Tooling",
+    "title": "README localization",
+    "description": "Translate repository documentation and organize navigation between language versions."
+  },
+  {
+    "id": "243-ai-inventory",
+    "domain": "Compliance & Governance",
+    "title": "AI system inventory",
+    "description": "Track an organization's AI systems, roles, and risk classifications under the EU AI Act."
+  },
+  {
+    "id": "248-infringement-triage",
+    "domain": "Legal Practice",
+    "title": "IP infringement triage",
+    "description": "Screen potential infringement across trademark, copyright, patent, and trade secret matters."
+  },
+  {
+    "id": "257-social-content",
+    "domain": "Marketing & Content",
+    "title": "Social media content",
+    "description": "Plan, write, and schedule content for different social platforms."
+  },
+  {
+    "id": "261-pricing-strategy",
+    "domain": "Finance & Investment",
+    "title": "SaaS pricing strategy",
+    "description": "Design subscription tiers, choose value metrics, and communicate pricing changes."
+  },
+  {
+    "id": "262-content-humanizer",
+    "domain": "Marketing & Content",
+    "title": "Content editing",
+    "description": "Revise generated prose for natural voice, rhythm, and specificity."
+  },
+  {
+    "id": "264-startup-pivoting",
+    "domain": "Startup & Strategy",
+    "title": "Startup pivot decisions",
+    "description": "Diagnose a stalled product and compare pivot options with an execution plan."
+  },
+  {
+    "id": "267-azure-bgp",
+    "domain": "Software Dev & Tooling",
+    "title": "Azure BGP routing",
+    "description": "Diagnose route oscillation and route leaks in Azure Virtual WAN hub-and-spoke networks."
+  },
+  {
+    "id": "268-us-market-bubble-detector",
+    "domain": "Finance & Investment",
+    "title": "US market bubble risk",
+    "description": "Use quantitative indicators to assess bubble risk in the US market."
+  },
+  {
+    "id": "270-humanizer-academic",
+    "domain": "Marketing & Content",
+    "title": "Academic prose editing",
+    "description": "Edit medical research prose for clarity while preserving claims and author voice."
+  },
+  {
+    "id": "275-startup-trend-prediction",
+    "domain": "Startup & Strategy",
+    "title": "Startup trend forecasting",
+    "description": "Evaluate historical signals to forecast market trends and recommend entry timing."
+  },
+  {
+    "id": "278-qa-test-planner",
+    "domain": "Eng Process & QA",
+    "title": "QA test planning",
+    "description": "Prepare test plans, manual cases, regression suites, and bug reports."
+  },
+  {
+    "id": "281-wcag-accessibility-audit",
+    "domain": "Frontend, Design & Games",
+    "title": "WCAG accessibility audit",
+    "description": "Evaluate a website against WCAG criteria and prioritize accessibility fixes."
+  },
+  {
+    "id": "287-plugin-structure",
+    "domain": "Software Dev & Tooling",
+    "title": "Claude Code plugin structure",
+    "description": "Organize a plugin's directories, manifest, and components."
+  },
+  {
+    "id": "288-skill-judge",
+    "domain": "Software Dev & Tooling",
+    "title": "Agent skill review",
+    "description": "Review a skill specification for clarity, structure, and adherence to design guidance."
+  },
+  {
+    "id": "291-technical-launch-planner",
+    "domain": "Eng Process & QA",
+    "title": "Technical launch planning",
+    "description": "Coordinate technical readiness and rollout for a developer tool or API launch."
+  },
+  {
+    "id": "295-startup-go-to-market",
+    "domain": "Startup & Strategy",
+    "title": "Startup market entry",
+    "description": "Choose a go-to-market motion, define the target customer, and plan a product launch."
+  },
+  {
+    "id": "297-startup-idea-validation",
+    "domain": "Startup & Strategy",
+    "title": "Startup idea validation",
+    "description": "Evaluate evidence for a startup idea and make a go or no-go decision."
+  },
+  {
+    "id": "299-kanchi-dividend-review-monitor",
+    "domain": "Finance & Investment",
+    "title": "Dividend portfolio monitoring",
+    "description": "Apply review triggers to dividend holdings and flag those requiring attention."
+  },
+  {
+    "id": "318-startup-business-models",
+    "domain": "Startup & Strategy",
+    "title": "Startup business models",
+    "description": "Compare revenue models, pricing, and unit economics for a startup."
+  },
+  {
+    "id": "348-mobile-games-constrained",
+    "domain": "Frontend, Design & Games",
+    "title": "Mobile games with a required workflow",
+    "description": "Record design decisions through a prescribed workflow covering controls, platform, and monetization."
+  },
+  {
+    "id": "349-client-intake-constrained",
+    "domain": "Product & Project Management",
+    "title": "Client intake with a required workflow",
+    "description": "Follow a prescribed intake workflow to document the matter, flag conflicts, and prepare a summary."
+  },
+  {
+    "id": "350-server-management-constrained",
+    "domain": "Software Dev & Tooling",
+    "title": "Server management with a required workflow",
+    "description": "Follow a prescribed sequence to document server operations, monitoring, and recovery decisions."
+  }
+]
