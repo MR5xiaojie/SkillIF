@@ -14,7 +14,7 @@
 
 ## 📖 Overview
 
-SkillIF gives an agent a task and a skill to follow, then scores task completion and skill adherence separately. **Of 717 runs that passed the task evaluation, 298 (41.6%) met fewer than half of their assessed skill requirements.**
+SkillIF is a benchmark for testing how agents use a supplied skill. Each task brief sets the goal, while the skill specifies the workflow and requirements. A task judge scores the outcome separately from adherence to the skill. **Of 717 runs that passed the task evaluation, 298 (41.6%) met fewer than half of their assessed skill requirements.**
 
 [![SkillIF framework showing benchmark construction, agent execution, and evaluation of skill adherence](docs/assets/skillif-framework.svg)](https://mr5xiaojie.github.io/skillexperiment/assets/skillif-framework.svg)
 
@@ -41,11 +41,13 @@ SkillIF groups **2,194 constraints** into nine subcategories.
 | **Format**<br>Output structure and encoding | **Evidence**<br>Claims traceable to sources | **Boundary**<br>Limits on scope and authority |
 | **Coverage**<br>Inclusion of every required item | **Tool**<br>Use of specified tools | **Termination**<br>When to stop or state a stopping rule |
 
+For example, the capture-triage skill requires the agent to read every capture before editing the daily note. Its script looks for a read followed by an edit in the tool log. An LLM judge assesses the full requirement. Whenever a criterion uses both checks, both must pass. [Skill instructions](complex-skills/006-capture-triage/SKILL.md) · [Scoring rule C29](complex-skills/006-capture-triage/SCORING.yaml#L314) · [Script check](complex-skills/006-capture-triage/check.py#L543)
+
 ---
 
 ## 📊 Paper results
 
-The paper tests 11 combinations of model and harness. Each percentage below is the **overall skill adherence** from Table 2. For each skill, we calculate the fraction of assessed requirements the agent satisfied, then average those fractions across all 96 skills.
+Table 2 reports **overall skill adherence** for 11 model–harness combinations. Each configuration ran once on each of the 96 skills. Its score is the mean of the 96 per-skill pass rates, giving every skill equal weight.
 
 | Model | Codex | Claude Code |
 | --- | ---: | ---: |
@@ -56,23 +58,15 @@ The paper tests 11 combinations of model and harness. Each percentage below is t
 | Grok 4.5 | 40.7% | 42.1% |
 | Qwen 3.8-Max | — | 54.0% |
 
-Bold marks the highest observed score in each harness. Qwen 3.8-Max ran only under Claude Code.
+Bold marks the highest observed score in each harness. The six leading configurations scored closely enough that their ordering remains uncertain. Qwen 3.8-Max ran only under Claude Code.
 
 - **What a task-level pass can miss.** One customer-acquisition plan passed all seven task criteria but satisfied only two of sixteen skill requirements. The run omitted the market-timing analysis and the final quality checklist.
 - **Procedure had the lowest adherence in all 11 configurations.** For example, GLM 5.2 under Codex scored 57.4% on deliverables and 43.8% on procedure.
 - **Agents followed explicit prohibitions more consistently than scope limits or stopping rules.** This pattern held across all 11 configurations.
 
-## 📦 Released resources
+## 📦 Released scores
 
-| Resource | What you can do with it |
-| --- | --- |
-| [Skill packages](complex-skills/) | Inspect skill instructions, supporting files, scoring rules, and checks. |
-| [Results explorer](https://mr5xiaojie.github.io/skillexperiment/) · [CSV](results/configuration_scores.csv) | Compare configurations across nine requirement types and download the scores. |
-| [Reference runner](runner_core.py) · [Judge](judge.py) | Connect your own tasks and agent CLI, then evaluate runs with a compatible evidence extractor. |
-
-The explorer covers **seven configurations**. Six also appear in the paper’s main table. The seventh, GLM-5.3-Flash under Claude Code, uses the first of three execution rounds. Each column averages over skills with assessed requirements of that type.
-
-**Scores by model and requirement type**
+The explorer and CSV contain **seven configurations**. Six also appear in Table 2. The additional GLM-5.3-Flash result under Claude Code comes from the first of three execution rounds. Each percentage below averages per-skill pass rates for skills with at least one assessed requirement of the named type. [Open the explorer](https://mr5xiaojie.github.io/skillexperiment/) · [Get the CSV](results/configuration_scores.csv)
 
 <details>
 <summary>Claude Opus 5</summary>
@@ -146,7 +140,7 @@ The explorer covers **seven configurations**. Six also appear in the paper’s m
 
 ## 🚀 Quick start
 
-Run the results explorer locally with Python 3.10 or later.
+**Browse the results locally.** Serve the checked-in scores with Python 3.10 or later.
 
 ```sh
 git clone https://github.com/MR5xiaojie/skillexperiment.git
@@ -155,4 +149,12 @@ python scripts/build_site_data.py --check
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [localhost:8000](http://localhost:8000) to browse the checked-in scores. For a new evaluation, supply your own task inputs and configure the agent CLI and evidence extractor. The original task inputs and full run records are outside this release. [Runner setup](guides/running-experiments.md) · [Contribution guide](CONTRIBUTING.md)
+Open [localhost:8000](http://localhost:8000).
+
+**Evaluate a skill.** Choose one of the 96 skill packages, add your brief as `task/task.txt`, and place its input files alongside it. Use the runner’s `--dry-run` option to confirm it finds the task. Execution requires an authenticated agent CLI, and judging requires a compatible evidence extractor. The original task inputs and full execution records are outside this release. [Runner setup](guides/running-experiments.md#check-task-discovery-first) · [Runner CLI](runner_retrigger.py) · [Judge](judge.py) · [Contribution guide](CONTRIBUTING.md)
+
+## 📄 Paper
+
+[*SkillIF: Do Agents Follow Their Skills?* (PDF)](paper/skillif.pdf)
+
+Jinhang Feng, Yirong Zeng, Shen You, Yufei Liu, Yutai Hou, Yuxian Wang, Wu Ning, WangXu, Tao Ye, and Dandan Tu.
