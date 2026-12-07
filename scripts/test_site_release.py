@@ -34,14 +34,22 @@ class PageLinks(HTMLParser):
     def __init__(self, page):
         super().__init__()
         self.links = []
-        self.ids = set()
+        self.ids = Counter()
+        self.tags = Counter()
+        self.anchors = []
+        self.canonical = []
         self.feed(page.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        self.tags[tag] += 1
         if attr.get("id"):
-            self.ids.add(attr["id"])
+            self.ids[attr["id"]] += 1
+        if tag == "a" and attr.get("href"):
+            self.anchors.append(attr["href"])
+        if tag == "link" and "canonical" in attr.get("rel", "").split():
+            self.canonical.append(attr["href"])
         for key in ("href", "src", "poster"):
             if attr.get(key):
                 self.links.append(attr[key])
@@ -59,8 +67,33 @@ class SiteReleaseTests(unittest.TestCase):
             with self.subTest(skill=entry["id"]):
                 self.assertTrue(entry["title"].strip())
                 self.assertTrue(entry["description"].strip())
-                for filename in ("SCORING.yaml", "check.py"):
-                    self.assertTrue((ROOT / "complex-skills" / entry["id"] / filename).is_file(), filename)
+                for filename in ("SKILL.md", "SCORING.yaml", "check.py"):
+                    relative = Path("complex-skills") / entry["id"] / filename
+                    source = ROOT / relative
+                    self.assertTrue(source.is_file(), source)
+                    if "SKILLIF_SITE_DIR" in os.environ:
+                        self.assertTrue((SITE / relative).is_file(), relative)
+                        self.assertTrue((SITE / relative).read_bytes() == source.read_bytes(), relative)
+
+    def test_single_page_sections_and_legacy_entries(self):
+        home = PageLinks(SITE / "index.html")
+        self.assertEqual(home.canonical, [PAGES])
+        self.assertEqual(home.tags["main"], 1)
+        self.assertEqual(home.tags["h1"], 1)
+        self.assertEqual([name for name, count in home.ids.items() if count > 1], [])
+        sections = {"method", "results", "score-explorer", "skills", "paper", "paper-reader"}
+        self.assertTrue(sections <= home.ids.keys(), sections - home.ids.keys())
+
+        targets = {urljoin(PAGES, href) for href in home.anchors}
+        for section in sections:
+            self.assertIn(PAGES + "#" + section, targets)
+        for filename, section in (("results.html", "score-explorer"), ("skills.html", "skills")):
+            legacy_url = urljoin(PAGES, filename)
+            self.assertNotIn(legacy_url, {url.split("#")[0].split("?")[0] for url in targets})
+            legacy = PageLinks(SITE / filename)
+            destination = PAGES + "#" + section
+            self.assertEqual(legacy.canonical, [destination])
+            self.assertIn(destination, {urljoin(legacy_url, href) for href in legacy.anchors})
 
     def test_canonical_paper(self):
         source = (ROOT / PAPER).read_bytes()
@@ -96,8 +129,10 @@ class SiteReleaseTests(unittest.TestCase):
                     self.assertTrue(target_path.startswith(prefix), "Link escapes the Pages project")
                     target = (SITE / target_path[len(prefix):]).resolve()
                     self.assertTrue(target.is_relative_to(SITE))
-                    if target == SITE / PAPER and "SKILLIF_SITE_DIR" not in os.environ:
-                        target = ROOT / PAPER
+                    if "SKILLIF_SITE_DIR" not in os.environ and (
+                        target == SITE / PAPER or target.is_relative_to(SITE / "complex-skills")
+                    ):
+                        target = ROOT / target.relative_to(SITE)
                     if target.is_dir():
                         target = target / "index.html"
                     self.assertTrue(target.is_file(), target)

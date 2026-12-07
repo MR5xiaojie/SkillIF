@@ -29,9 +29,7 @@ jobs:
       - name: Build site data
         run: python scripts/build_site_data.py
       - name: Assemble Pages artifact
-        run: |
-          cp -R docs "$RUNNER_TEMP/skillif-pages"
-          install -D -m 644 paper/skillif.pdf "$RUNNER_TEMP/skillif-pages/paper/skillif.pdf"
+        run: python scripts/stage_site.py "$RUNNER_TEMP/skillif-pages"
       - name: Test release data and assembled site
         env:
           SKILLIF_SITE_DIR: ${{ runner.temp }}/skillif-pages

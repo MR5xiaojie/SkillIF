@@ -1,0 +1,76 @@
+.family-findings {
+  display: grid;
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 78px);
+}
+
+.family-findings .section-copy h2 { max-width: 13ch; }
+.family-findings .section-copy p { max-width: 43ch; }
+.family-chart {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.family-chart caption {
+  padding-bottom: .85rem;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.family-chart th:first-child { width: 34%; }
+.family-chart th, .family-chart td { text-align: left; }
+.family-chart thead th {
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: .86rem;
+}
+.family-chart tbody th, .family-chart td {
+  padding: .29rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.family-chart tbody th {
+  padding-right: .4rem;
+  font-size: .89rem;
+  line-height: 1.32;
+  font-weight: 650;
+}
+.family-chart tbody th span {
+  display: block;
+  color: var(--muted);
+  font-size: .79rem;
+  font-weight: 450;
+}
+.family-chart td:nth-child(2) { --series: var(--family-deliverable); }
+.family-chart td:nth-child(3) { --series: var(--family-procedure); }
+.family-chart td:nth-child(4) { --series: var(--family-restraint); }
+.family-chart td span {
+  display: block;
+  width: 88%;
+  padding-bottom: .33rem;
+  background: linear-gradient(to right, var(--series) var(--score), var(--line) var(--score))
+              left bottom / 100% .28rem no-repeat;
+  font-size: .9rem;
+  line-height: 1.23;
+}
+.overall-details { margin-top: 1rem; }
+.overall-details summary {
+  padding-block: .55rem;
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+.overall-details[open] summary { margin-bottom: .5rem; }
+
+@media (max-width: 800px) {
+  .family-findings { grid-template-columns: 1fr; gap: 1.35rem; }
+  .family-findings .section-copy h2, .family-findings .section-copy p { max-width: none; }
+}
+@media (max-width: 460px) {
+  .family-chart th:first-child { width: 32%; }
+  .family-chart thead th { font-size: .75rem; }
+  .family-chart tbody th { font-size: .81rem; }
+  .family-chart tbody th span { font-size: .75rem; }
+}

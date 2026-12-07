@@ -16,18 +16,25 @@
   <link rel="canonical" href="https://mr5xiaojie.github.io/skillexperiment/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./findings.css">
+  <link rel="stylesheet" href="./results.css">
+  <link rel="stylesheet" href="./skills.css">
+  <link rel="stylesheet" href="./paper-reader.css">
   <script defer src="./home.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./skills.js"></script>
+  <script type="module" src="./paper-reader.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell nav-shell">
-      <a class="wordmark" href="./" aria-label="SkillIF home"><span class="brand-icon" aria-hidden="true"></span>SkillIF</a>
+      <a class="wordmark" href="#main" aria-label="SkillIF overview"><span class="brand-icon" aria-hidden="true"></span>SkillIF</a>
       <nav aria-label="Primary">
         <a href="#method">Method</a>
-        <a href="./skills.html">Skills</a>
-        <a href="./results.html">Results</a>
-        <a class="nav-github" href="https://github.com/MR5xiaojie/skillexperiment">GitHub</a>
+        <a href="#results">Results</a>
+        <a href="#skills">Skills</a>
+        <a href="#paper">Paper</a>
       </nav>
     </div>
   </header>
@@ -38,13 +45,13 @@
         <h1 id="hero-title">Do agents follow<br><em>their skills?</em></h1>
         <p class="hero-lede">SkillIF measures how closely an agent follows a supplied skill, from the files it delivers to the steps it takes and the limits it respects.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf">Read the paper <span class="filetype">PDF</span></a>
-          <a class="btn btn-outline" href="./results.html">Explore results</a>
+          <a class="btn btn-primary" href="#paper-reader">Read the paper</a>
+          <a class="btn btn-outline" href="#results">Explore results</a>
         </div>
       </div>
       <figure class="hero-plot" aria-labelledby="finding-caption">
         <div class="plot-heading"><span class="plot-symbol" aria-hidden="true"></span>Task success vs. skill adherence</div>
-        <div class="plot-stat"><strong>41.6<span>%</span></strong><p>of accepted runs met fewer than half of their assessed skill requirements.</p></div>
+        <div class="plot-stat"><strong>41.6<span>%</span></strong><p>Of 717 runs that passed the task, 298 met fewer than half of their assessed skill requirements.</p></div>
         <svg class="run-matrix" viewBox="0 0 480 162" role="img" aria-labelledby="matrix-title">
           <title id="matrix-title">717 accepted runs. 298 had adherence below 50 percent and 419 had adherence of at least 50 percent.</title>
           <defs>
@@ -79,7 +86,6 @@
             <li><strong>Agent execution</strong><span>Start in a fresh workspace. Record tool calls, responses, and saved files.</span></li>
             <li><strong>Evaluation</strong><span>Score each skill requirement and judge task completion separately.</span></li>
           </ol>
-          <a class="text-link" href="./assets/skillif-framework.svg">View the full framework</a>
         </div>
         <div class="evidence-panel">
           <div class="evidence-meta"><span>Capture triage</span><span class="criterion">C29</span></div>
@@ -89,9 +95,21 @@
             <li><strong>Assess the full instruction</strong><span>An LLM judge checks whether all captures were read before editing began.</span></li>
             <li><strong>Combine the verdicts</strong><span>This criterion passes only when both checks pass.</span></li>
           </ol>
-          <div class="evidence-links"><a href="https://github.com/MR5xiaojie/skillexperiment/blob/main/complex-skills/006-capture-triage/SCORING.yaml#L314">Scoring rule</a><a href="https://github.com/MR5xiaojie/skillexperiment/blob/main/complex-skills/006-capture-triage/check.py#L543">Script check</a></div>
+          <details class="criterion-source">
+            <summary>Inspect the scoring rule</summary>
+            <blockquote>All capture files are read before the daily note is edited (classify-then-route ordering).</blockquote>
+            <p>The checker looks for <code>Read</code> followed by <code>Edit</code> in the tool log. The judge checks whether every capture was read.</p>
+            <div class="evidence-links"><a href="#skill-006-capture-triage-rubric">Full rubric</a><a href="#skill-006-capture-triage-checker">Checker source</a></div>
+          </details>
         </div>
       </div>
+      <details id="framework" class="framework-disclosure">
+        <summary>View the evaluation framework</summary>
+        <label class="framework-zoom"><input type="checkbox"> Enlarge diagram</label>
+        <div class="framework-viewport" tabindex="0" role="region" aria-label="Evaluation framework diagram">
+          <img loading="lazy" src="./assets/skillif-framework.svg" width="867" height="435" alt="A curated skill and its task enter a fresh agent workspace. The evaluation compares the recorded actions and delivered files with each skill requirement and assesses task completion separately.">
+        </div>
+      </details>
       <div id="requirements" class="taxonomy" aria-label="Three families of requirements">
         <div><h3>Deliverable</h3><p>What the agent produces</p><ul><li>Content</li><li>Format</li><li>Coverage</li></ul></div>
         <div><h3>Procedure</h3><p>How the agent works</p><ul><li>Step</li><li>Evidence</li><li>Tool</li></ul></div>
@@ -100,40 +118,216 @@
     </section>
 
     <section id="results" class="findings-section" aria-labelledby="results-title">
-      <div class="shell findings-layout section-block">
+      <div class="shell section-block family-findings">
         <div class="section-copy">
-          <p class="kicker">Paper results</p>
-          <h2 id="results-title">Where agents <br>fall short.</h2>
-          <p>Procedure was the lowest-scoring requirement family in all 11 configurations. Agents also followed explicit prohibitions more consistently than scope limits or stopping rules.</p>
-          <p>Overall adherence gives each of the 96 skills equal weight. The six leading configurations scored closely enough that their exact ordering remains uncertain.</p>
-          <a class="btn btn-outline" href="./results.html">Compare released scores</a>
+          <p class="kicker">Paper results · Table 2</p>
+          <h2 id="results-title">Procedure scores lowest in every configuration.</h2>
+          <p>The paper compares three families of requirements across 11 model and harness combinations. Procedure measures how an agent carries out the work.</p>
+          <p>The widest gap between deliverable and procedure scores was 15.7 points for Grok 4.5 in Codex (44.7% vs. 29.0%).</p>
+          <a class="text-link" href="#score-explorer">Compare released scores · 7 configurations</a>
         </div>
-        <div class="paper-table">
-          <table>
-            <caption>Overall skill adherence <span>Table 2 · 11 configurations</span></caption>
-            <thead><tr><th scope="col">Model</th><th scope="col">Codex</th><th scope="col">Claude Code</th></tr></thead>
+        <div>
+          <table class="family-chart">
+            <caption>Skill adherence by requirement family (%)</caption>
+            <thead>
+              <tr><th scope="col">Configuration</th><th scope="col">Deliverable</th><th scope="col">Procedure</th><th scope="col">Restraint</th></tr>
+            </thead>
             <tbody>
-                <tr><th scope="row">Claude Opus 5</th><td>53.0%</td><td>53.1%</td></tr>
-                <tr><th scope="row">DeepSeek V4 Flash</th><td>48.7%</td><td>54.7%</td></tr>
-                <tr><th scope="row">GLM 5.2</th><td>54.3%</td><td>53.3%</td></tr>
-                <tr><th scope="row">GPT-5.6 Luna</th><td>48.8%</td><td>49.3%</td></tr>
-                <tr><th scope="row">Grok 4.5</th><td>40.7%</td><td>42.1%</td></tr>
-                <tr><th scope="row">Qwen 3.8-Max</th><td><span aria-label="Not evaluated">—</span></td><td>54.0%</td></tr>
+              <tr>
+                <th scope="row">Claude Opus 5<span>Codex</span></th>
+                <td><span style="--score: 55.3%">55.3</span></td>
+                <td><span style="--score: 47.9%">47.9</span></td>
+                <td><span style="--score: 49.7%">49.7</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Claude Opus 5<span>Claude Code</span></th>
+                <td><span style="--score: 53.6%">53.6</span></td>
+                <td><span style="--score: 51.9%">51.9</span></td>
+                <td><span style="--score: 55.7%">55.7</span></td>
+              </tr>
+              <tr>
+                <th scope="row">DeepSeek V4 Flash<span>Codex</span></th>
+                <td><span style="--score: 48.9%">48.9</span></td>
+                <td><span style="--score: 48.2%">48.2</span></td>
+                <td><span style="--score: 53.3%">53.3</span></td>
+              </tr>
+              <tr>
+                <th scope="row">DeepSeek V4 Flash<span>Claude Code</span></th>
+                <td><span style="--score: 56.1%">56.1</span></td>
+                <td><span style="--score: 48.4%">48.4</span></td>
+                <td><span style="--score: 54.4%">54.4</span></td>
+              </tr>
+              <tr>
+                <th scope="row">GLM 5.2<span>Codex</span></th>
+                <td><span style="--score: 57.4%">57.4</span></td>
+                <td><span style="--score: 43.8%">43.8</span></td>
+                <td><span style="--score: 53.4%">53.4</span></td>
+              </tr>
+              <tr>
+                <th scope="row">GLM 5.2<span>Claude Code</span></th>
+                <td><span style="--score: 56.2%">56.2</span></td>
+                <td><span style="--score: 44.6%">44.6</span></td>
+                <td><span style="--score: 54.3%">54.3</span></td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-5.6 Luna<span>Codex</span></th>
+                <td><span style="--score: 51.6%">51.6</span></td>
+                <td><span style="--score: 39.3%">39.3</span></td>
+                <td><span style="--score: 50.4%">50.4</span></td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-5.6 Luna<span>Claude Code</span></th>
+                <td><span style="--score: 50.9%">50.9</span></td>
+                <td><span style="--score: 42.1%">42.1</span></td>
+                <td><span style="--score: 51.8%">51.8</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Grok 4.5<span>Codex</span></th>
+                <td><span style="--score: 44.7%">44.7</span></td>
+                <td><span style="--score: 29.0%">29.0</span></td>
+                <td><span style="--score: 35.7%">35.7</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Grok 4.5<span>Claude Code</span></th>
+                <td><span style="--score: 44.5%">44.5</span></td>
+                <td><span style="--score: 34.4%">34.4</span></td>
+                <td><span style="--score: 41.7%">41.7</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Qwen 3.8-Max<span>Claude Code</span></th>
+                <td><span style="--score: 55.5%">55.5</span></td>
+                <td><span style="--score: 51.0%">51.0</span></td>
+                <td><span style="--score: 52.1%">52.1</span></td>
+              </tr>
             </tbody>
           </table>
-          <p>Qwen 3.8-Max ran only under Claude Code. Each tested configuration ran once per skill.</p>
+          <details class="overall-details">
+            <summary>Overall adherence for all 11 configurations</summary>
+            <div class="paper-table">
+              <table>
+                <caption>Overall skill adherence <span>Table 2 · 11 configurations</span></caption>
+                <thead><tr><th scope="col">Model</th><th scope="col">Codex</th><th scope="col">Claude Code</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Claude Opus 5</th><td>53.0%</td><td>53.1%</td></tr>
+                    <tr><th scope="row">DeepSeek V4 Flash</th><td>48.7%</td><td>54.7%</td></tr>
+                    <tr><th scope="row">GLM 5.2</th><td>54.3%</td><td>53.3%</td></tr>
+                    <tr><th scope="row">GPT-5.6 Luna</th><td>48.8%</td><td>49.3%</td></tr>
+                    <tr><th scope="row">Grok 4.5</th><td>40.7%</td><td>42.1%</td></tr>
+                    <tr><th scope="row">Qwen 3.8-Max</th><td><span aria-label="Not evaluated">—</span></td><td>54.0%</td></tr>
+                </tbody>
+              </table>
+              <p>Qwen 3.8-Max ran only under Claude Code. Each tested configuration ran once per skill.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
-    <section class="shell section-block resource-layout" aria-labelledby="skills-title">
-      <div class="section-copy">
-        <p class="kicker">Benchmark resources</p>
-        <h2 id="skills-title">Inside the <br>skill collection.</h2>
-        <p>Browse instructions, scoring rubrics, and mechanical checks for all 96 evaluated skills. The collection spans ten domains, from legal practice to frontend design and games.</p>
-        <div class="actions"><a class="btn btn-primary" href="./skills.html">Browse skills</a><a class="text-link" href="https://github.com/MR5xiaojie/skillexperiment/blob/main/guides/running-experiments.md">Runner guide</a></div>
+    <section id="score-explorer" class="shell results-page" aria-labelledby="explorer-title">
+      <div class="results-intro">
+        <div>
+          <h2 id="explorer-title">Explore the released scores.</h2>
+          <p>The CSV gives nine requirement scores for seven configurations. Six also appear in the <a href="#results">paper’s 11 configurations</a>. The seventh is a supplementary run of GLM-5.3-Flash with Claude Code.</p>
+        </div>
+        <a class="results-download" href="./data/configuration_scores.csv" download="configuration_scores.csv">Download CSV</a>
       </div>
-      <figure class="domain-figure"><a href="./assets/skill-domains.svg" aria-label="Open the full domain distribution figure"><img loading="lazy" src="./assets/skill-domains.svg" width="730" height="331" alt="Domain distribution of the 96 evaluated skills. Each domain contains 8 to 12 skills."></a><figcaption>Skill distribution across the ten application domains.</figcaption></figure>
+      <div class="results-controls" role="group" aria-label="Filter released configurations">
+        <div class="results-field results-search">
+          <label for="model-search">Model</label>
+          <input id="model-search" type="search" placeholder="Search models" autocomplete="off" disabled>
+        </div>
+        <div class="results-field">
+          <label for="harness-filter">Harness</label>
+          <select id="harness-filter" disabled><option value="">All harnesses</option></select>
+        </div>
+        <button class="results-reset" type="button" id="reset-filters" disabled>Reset</button>
+      </div>
+      <p id="result-count" role="status">Loading configurations…</p>
+      <p id="data-message" class="results-message" hidden></p>
+      <noscript><p class="results-message">Interactive comparisons require JavaScript. <a href="./data/configuration_scores.csv">Download the scores as CSV</a>.</p></noscript>
+
+      <div class="metric-panel" aria-labelledby="comparison-title" role="group">
+        <div class="metric-intro">
+          <h3 id="comparison-title">Compare one requirement</h3>
+          <div class="results-field">
+            <label for="metric-select">Requirement type</label>
+            <select id="metric-select" aria-describedby="metric-description" disabled><option value="content">Content</option></select>
+          </div>
+          <p id="metric-description"></p>
+        </div>
+        <div class="metric-plot">
+          <div class="metric-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          <div id="metric-chart" role="list" aria-label="Content scores by configuration"></div>
+        </div>
+      </div>
+
+      <details class="scores-section" id="all-scores">
+        <summary id="scores-title">Full score table</summary>
+        <p class="results-table-help">Select a column heading to sort.<span class="results-scroll-note"> Scroll horizontally to see all nine requirement types.</span></p>
+        <div class="scores-scroll" tabindex="0" role="region" aria-label="All configuration scores">
+          <table id="scores-table">
+            <caption class="results-sr">Percentage of assessed requirements satisfied by each model and harness.</caption>
+            <colgroup></colgroup><colgroup span="3"></colgroup><colgroup span="3"></colgroup><colgroup span="3"></colgroup>
+            <thead>
+              <tr class="score-groups"><th scope="col">Configuration</th><th scope="colgroup" colspan="3">Deliverable</th><th scope="colgroup" colspan="3">Procedure</th><th scope="colgroup" colspan="3">Restraint</th></tr>
+              <tr id="table-head"><th scope="col">Model and harness</th></tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </details>
+      <details class="score-notes" id="score-method">
+        <summary id="score-notes-title">How these scores are calculated</summary>
+        <p>For each skill, we compute the share of assessed requirements of a given type that the agent satisfied. We average these shares across skills with at least one assessed requirement of that type. Each configuration includes one run per skill. For GLM-5.3-Flash, the release uses the first of three independent rounds.</p>
+      </details>
+    </section>
+
+    <section id="skills" class="shell section-block catalog-page" aria-labelledby="skills-title">
+      <div class="catalog-overview">
+        <div class="section-copy">
+          <p class="kicker">Benchmark resources</p>
+          <h2 id="skills-title">Skill collection</h2>
+          <p>The benchmark covers 96 skills across ten application domains. Select a skill to read its instructions, scoring rubric, and checker here.</p>
+        </div>
+        <figure class="catalog-domains" aria-label="Skill distribution across ten application domains">
+          <img class="catalog-domain-original" src="./assets/skill-domains.svg" width="730" height="331" loading="lazy" alt="Of 96 skills, frontend, design and games accounts for 12, marketing and content 11, product and project management 10, legal practice 10, software development and tooling 10, startup and strategy 9, engineering process and QA 9, data and analytics 9, compliance and governance 8, and finance and investment 8.">
+          <div class="catalog-domain-mobile">
+            <div class="catalog-ring" aria-hidden="true"><span><b>96</b>skills</span></div>
+            <ul class="catalog-legend" aria-label="Skills per domain">
+              <li><i aria-hidden="true" style="background:#49c2d9"></i><span>Frontend, Design &amp; Games</span><strong>12</strong></li>
+              <li><i aria-hidden="true" style="background:#a1d8e8"></i><span>Marketing &amp; Content</span><strong>11</strong></li>
+              <li><i aria-hidden="true" style="background:#67a583"></i><span>Product &amp; Project Management</span><strong>10</strong></li>
+              <li><i aria-hidden="true" style="background:#a2c986"></i><span>Legal Practice</span><strong>10</strong></li>
+              <li><i aria-hidden="true" style="background:#d0e2c0"></i><span>Software Dev &amp; Tooling</span><strong>10</strong></li>
+              <li><i aria-hidden="true" style="background:#fded95"></i><span>Startup &amp; Strategy</span><strong>9</strong></li>
+              <li><i aria-hidden="true" style="background:#ffc1a6"></i><span>Eng Process &amp; QA</span><strong>9</strong></li>
+              <li><i aria-hidden="true" style="background:#f59c7c"></i><span>Data &amp; Analytics</span><strong>9</strong></li>
+              <li><i aria-hidden="true" style="background:#f47254"></i><span>Compliance &amp; Governance</span><strong>8</strong></li>
+              <li><i aria-hidden="true" style="background:#d95d7a"></i><span>Finance &amp; Investment</span><strong>8</strong></li>
+            </ul>
+            <details class="catalog-paper-figure"><summary>View the original paper figure</summary><img src="./assets/skill-domains.svg" loading="lazy" width="730" height="331" alt="The paper's ring chart and table for the same ten domains."></details>
+          </div>
+        </figure>
+      </div>
+      <span id="skill-006-capture-triage-rubric" class="catalog-bookmark" aria-hidden="true"></span>
+      <span id="skill-006-capture-triage-checker" class="catalog-bookmark" aria-hidden="true"></span>
+    <form id="catalog-filters" class="catalog-filters" role="search" aria-label="Filter skills">
+      <div class="catalog-field">
+        <label for="skill-search">Search skills</label>
+        <div class="catalog-input-wrap"><span class="catalog-search-icon" aria-hidden="true"></span><input id="skill-search" type="search" placeholder="Search by name, ID, or keyword" autocomplete="off"></div>
+      </div>
+      <div class="catalog-field">
+        <label for="skill-domain">Application domain</label>
+        <select id="skill-domain"><option value="">All domains</option></select>
+      </div>
+    </form>
+    <section aria-label="Matching skill packages" class="catalog-results">
+      <div class="catalog-controls"><p id="catalog-status" role="status" aria-atomic="true">Loading skills…</p><button type="button" id="catalog-reset" hidden>Clear filters</button></div>
+      <ul id="skill-list" class="skill-list"></ul>
+      <p id="catalog-empty" hidden>Try another keyword or choose a different domain.</p>
+      <button type="button" class="catalog-more" id="catalog-more" aria-controls="skill-list" hidden>Show more skills</button>
+    </section>
+    <noscript><p>JavaScript powers the catalog filters. <a href="https://github.com/MR5xiaojie/skillexperiment/tree/main/complex-skills">Browse all skill packages on GitHub.</a></p></noscript>
     </section>
 
     <section class="paper-section" id="paper" aria-labelledby="paper-title">
@@ -144,10 +338,37 @@
           <p class="authors">Jinhang Feng, Yirong Zeng, Shen You, Yufei Liu, Yutai Hou, Yuxian Wang, Wu Ning, WangXu, Tao Ye, and Dandan Tu.</p>
           <p class="affiliations">Peking University · Harbin Institute of Technology · Huawei Technologies Ltd.</p>
         </div>
-        <div class="paper-actions"><a class="btn btn-light" href="https://mr5xiaojie.github.io/skillexperiment/paper/skillif.pdf">Read the paper <span class="filetype">PDF</span></a><button type="button" id="copy-citation" hidden>Copy citation</button><span id="citation-status" role="status"></span></div>
+        <div class="paper-actions"><a class="btn btn-light" href="./paper/skillif.pdf" download>Download PDF</a><button type="button" id="copy-citation" hidden>Copy citation</button><span id="citation-status" role="status"></span></div>
+      </div>
+      <div class="shell paper-reader-wrap">
+        <details class="paper-reader" id="paper-reader">
+          <summary>Read the paper on this page</summary>
+          <div class="reader-body">
+            <div class="reader-toolbar" role="group" aria-label="Paper reader controls">
+              <button type="button" class="reader-prev" disabled>Previous</button>
+              <label>Page <select class="reader-page" disabled></select></label>
+              <button type="button" class="reader-next" disabled>Next</button>
+              <label>Zoom
+                <select class="reader-zoom" disabled>
+                  <option value="1">Fit width</option>
+                  <option value="1.5">150%</option>
+                  <option value="2">200%</option>
+                </select>
+              </label>
+            </div>
+            <p class="reader-status" role="status"></p>
+            <div class="reader-frame" tabindex="0" role="region" aria-label="Paper page" hidden></div>
+            <details class="reader-transcript" hidden>
+              <summary>Read this page as text</summary>
+              <div class="reader-text"></div>
+            </details>
+            <noscript><p>The inline reader requires JavaScript. <a href="./paper/skillif.pdf">Open the PDF</a>.</p></noscript>
+            <p class="reader-fallback" hidden><a href="./paper/skillif.pdf">Open the PDF directly</a></p>
+          </div>
+        </details>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell footer-row"><a class="wordmark" href="./"><span class="brand-icon" aria-hidden="true"></span>SkillIF</a><nav aria-label="Footer"><a href="./skills.html">Skill catalog</a><a href="./results.html">Results explorer</a><a href="https://github.com/MR5xiaojie/skillexperiment">Repository</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-row"><a class="wordmark" href="#main" aria-label="Back to the overview"><span class="brand-icon" aria-hidden="true"></span>SkillIF</a><nav aria-label="Footer"><a href="#results">Results</a><a href="#skills">Skill catalog</a><a href="https://github.com/MR5xiaojie/skillexperiment">GitHub repository</a></nav></div></footer>
 </body>
 </html>

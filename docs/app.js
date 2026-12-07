@@ -32,14 +32,14 @@
   }
 
   function buildHeaders() {
-    tableHead.replaceChildren();
+    const identity = element("th", "identity-heading");
+    identity.scope = "col";
+    tableHead.replaceChildren(identity);
     const columns = [{ key: "model", label: "Model" }, { key: "harness", label: "Harness" }, ...metrics];
     for (const column of columns) {
-      const th = element("th");
-      th.scope = "col";
-      th.dataset.key = column.key;
       const button = element("button");
       button.type = "button";
+      button.dataset.key = column.key;
       button.append(document.createTextNode(column.label));
       const indicator = element("span", "sort-icon", "↕");
       indicator.setAttribute("aria-hidden", "true");
@@ -52,8 +52,14 @@
         sortKey = column.key;
         render();
       });
-      th.append(button);
-      tableHead.append(th);
+      if (["model", "harness"].includes(column.key)) {
+        identity.append(button);
+      } else {
+        const th = element("th");
+        th.scope = "col";
+        th.append(button);
+        tableHead.append(th);
+      }
     }
   }
 
@@ -70,9 +76,8 @@
       const tr = element("tr");
       const modelCell = element("th", "", row.model);
       modelCell.scope = "row";
-      const harnessCell = element("td");
-      harnessCell.append(element("span", `harness-badge ${harnessClass(row.harness)}`, row.harness));
-      tr.append(modelCell, harnessCell);
+      modelCell.append(element("span", `harness-badge ${harnessClass(row.harness)}`, row.harness));
+      tr.append(modelCell);
       for (const metric of metrics) {
         const td = element("td");
         const value = element("span", "score-value", formatScore(row[metric.key]));
@@ -82,10 +87,12 @@
       tableBody.append(tr);
     }
     for (const th of tableHead.children) {
-      const active = th.dataset.key === sortKey;
-      if (active) th.setAttribute("aria-sort", sortDirection);
-      else th.removeAttribute("aria-sort");
-      th.querySelector(".sort-icon").textContent = active ? (sortDirection === "ascending" ? "↑" : "↓") : "↕";
+      th.removeAttribute("aria-sort");
+      for (const button of th.querySelectorAll("button")) {
+        const active = button.dataset.key === sortKey;
+        if (active) th.setAttribute("aria-sort", sortDirection);
+        button.querySelector(".sort-icon").textContent = active ? (sortDirection === "ascending" ? "↑" : "↓") : "↕";
+      }
     }
     const sortedMetric = metrics.find(metric => metric.key === sortKey)?.label || (sortKey === "model" ? "Model" : "Harness");
     count.textContent = `${rows.length} of ${configurations.length} configurations${sortKey ? ` · ${sortedMetric}, ${sortDirection}` : ""}`;

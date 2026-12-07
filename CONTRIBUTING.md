@@ -4,15 +4,18 @@ Small, specific changes are welcome: a clearer explanation, a broken link fixed,
 
 ## Work on the research site
 
-The homepage, skill catalog, and results explorer live in `docs/` and use plain HTML, CSS, and JavaScript. Serve them from the repository root.
+The research site is a single HTML page in `docs/` with section-specific styles and scripts. From the repository root, stage a preview in a new or empty directory.
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1 --directory docs
+python scripts/stage_site.py ../skillif-preview
+python -m http.server 8000 --bind 127.0.0.1 --directory ../skillif-preview
 ```
 
-Open `http://localhost:8000`. On `skills.html`, check keyword search, domain filtering, and opening a package’s rubric. On `results.html`, check sorting, harness filtering, metric selection, and CSV download. Try each page at a narrow mobile width and use a keyboard to reach its controls.
+On the [local research page](http://localhost:8000/), check the figures in [Method](http://localhost:8000/#method) and [Paper results](http://localhost:8000/#results). In [Released scores](http://localhost:8000/#score-explorer), try sorting, filtering by harness, switching metrics, and downloading the CSV. On a phone, check that the model and harness remain visible while scrolling the full table. In the [Skill catalog](http://localhost:8000/#skills), filter by domain, search by name, and read a package’s instructions, rubric, and checker. Open the [paper reader](http://localhost:8000/#paper-reader) and try the section controls with a keyboard.
 
-Keep skill IDs and domain assignments in `docs/data/skills.json` aligned with the evaluated packages. Run the tests below after updating the catalog. The Pages workflow stages the canonical `paper/skillif.pdf` alongside the static site during deployment.
+Keep skill IDs and domain assignments in `docs/data/skills.json` aligned with the evaluated packages. The staging script copies the canonical PDF and each package’s three source files into the same layout used on GitHub Pages. Release tests compare the published copies with their repository sources when `SKILLIF_SITE_DIR` points to the staged site.
+
+The inline reader loads Mozilla PDF.js on demand from `docs/vendor/pdfjs/6.5.438/`. The two JavaScript files are the unmodified `legacy/build/pdf.min.mjs` and `legacy/build/pdf.worker.min.mjs` from `pdfjs-dist@6.5.438`, served with a `.js` extension. The same package supplies the color-management WebAssembly file and license notices.
 
 ## Change results
 
