@@ -24,6 +24,23 @@ SkillIF asks two questions about the same run. Did the agent accomplish the task
 
 > **Figure 1. The SkillIF evaluation pipeline.** Each agent receives a skill and task inputs in a fresh workspace. Tool calls, responses, and output files provide the evidence for scoring individual requirements.
 
+## 🌐 Application domains
+
+The 96 skills span ten domains. Each row describes the work covered and links to one skill used in the benchmark. [Domain distribution in the paper (Figure 2)](paper/skillif.pdf#page=3)
+
+| Domain | Work covered | Example skill |
+| --- | --- | --- |
+| **Frontend, Design & Games** | Build web and mobile games, design interfaces, and evaluate usability and accessibility. | [Audit a website for accessibility](complex-skills/281-wcag-accessibility-audit/SKILL.md) |
+| **Marketing & Content** | Write and edit copy for product pages, outreach emails, and social campaigns. | [Rewrite a landing page](complex-skills/150-copywriting/SKILL.md) |
+| **Product & Project Management** | Gather customer feedback, prioritize work, and plan milestones and dependencies. | [Build a roadmap backward from a target date](complex-skills/027-roadmap-backcast/SKILL.md) |
+| **Legal Practice** | Organize case evidence, analyze legal issues, and draft briefs and memoranda. | [Build a case chronology from source documents](complex-skills/067-chronology/SKILL.md) |
+| **Software Dev & Tooling** | Configure development tools, document codebases, and automate recurring developer tasks. | [Turn a workflow into a reusable slash command](complex-skills/216-command-creator/SKILL.md) |
+| **Startup & Strategy** | Test business ideas, assess business models, and plan how to enter a market. | [Test the riskiest assumption behind a startup idea](complex-skills/297-startup-idea-validation/SKILL.md) |
+| **Eng Process & QA** | Review code changes, plan releases, and test software before it ships. | [Design a regression test suite](complex-skills/278-qa-test-planner/SKILL.md) |
+| **Data & Analytics** | Design data pipelines, transform datasets, and use experiments to answer questions. | [Design a batch pipeline with validation checks](complex-skills/058-tpl-situacao-data-pipeline/SKILL.md) |
+| **Compliance & Governance** | Track AI systems and their risks, compare policy revisions, and document governance decisions. | [Build an AI system inventory](complex-skills/243-ai-inventory/SKILL.md) |
+| **Finance & Investment** | Evaluate pricing, prepare fundraising materials, and review dividend portfolios. | [Write a one-page investor brief](complex-skills/076-investor-brief-writer/SKILL.md) |
+
 ## 🔬 What SkillIF measures
 
 SkillIF groups **2,194 constraints** into nine subcategories.
