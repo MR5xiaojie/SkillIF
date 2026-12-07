@@ -4,11 +4,9 @@
 
 **Do Agents Follow Their Skills?**
 
-*A benchmark for measuring how closely agents follow the skills they are given.*
-
 **96 skills** · [**10 domains**](https://mr5xiaojie.github.io/skillexperiment/assets/skill-domains.svg) · **2,194 constraints** · **1,056 runs**
 
-[📄 Paper](paper/skillif.pdf) · [📊 Results explorer](https://mr5xiaojie.github.io/skillexperiment/) · [🗂️ Skill packages](complex-skills/) · [⬇️ Scores (CSV)](results/configuration_scores.csv)
+[Paper (PDF)](paper/skillif.pdf) · [Results explorer](https://mr5xiaojie.github.io/skillexperiment/) · [Skills](complex-skills/) · [Scores (CSV)](results/configuration_scores.csv)
 
 </div>
 
@@ -16,13 +14,11 @@
 
 ## 📖 Overview
 
-An agent wrote a customer-acquisition plan with three strategies, complete with metrics and milestones. The plan passed **all 7 task criteria**. It met **2 of 16 skill requirements**. The skill called for an analysis of market timing and a final quality checklist. Neither appeared in the execution record.
-
-SkillIF asks two questions about the same run. Did the agent accomplish the task? Which of the skill’s instructions did it follow? Each task brief gives the agent a concrete goal. A separate skill document specifies what to deliver, how to do the work, and when to stop.
+SkillIF gives an agent a task and a skill to follow, then scores task completion and skill adherence separately. **Of 717 runs that passed the task evaluation, 298 (41.6%) met fewer than half of their assessed skill requirements.**
 
 [![SkillIF framework showing benchmark construction, agent execution, and evaluation of skill adherence](docs/assets/skillif-framework.svg)](https://mr5xiaojie.github.io/skillexperiment/assets/skillif-framework.svg)
 
-> **Figure 1. The SkillIF evaluation pipeline.** Each agent receives a skill and task inputs in a fresh workspace. Tool calls, responses, and output files provide the evidence for scoring individual requirements.
+*Figure 1. Each requirement is checked against tool calls, responses, or saved files.* [Enlarge figure](https://mr5xiaojie.github.io/skillexperiment/assets/skillif-framework.svg)
 
 <details>
 <summary>View the 10 application domains</summary>
@@ -49,7 +45,7 @@ SkillIF groups **2,194 constraints** into nine subcategories.
 
 ## 📊 Paper results
 
-The paper evaluates six models in two agent harnesses. Table 2 reports overall adherence for the 11 tested combinations, with one run per skill and configuration.
+The paper tests 11 combinations of model and harness. Each percentage below is the **overall skill adherence** from Table 2. For each skill, we calculate the fraction of assessed requirements the agent satisfied, then average those fractions across all 96 skills.
 
 | Model | Codex | Claude Code |
 | --- | ---: | ---: |
@@ -62,7 +58,7 @@ The paper evaluates six models in two agent harnesses. Table 2 reports overall a
 
 Bold marks the highest observed score in each harness. Qwen 3.8-Max ran only under Claude Code.
 
-- **Task success and skill adherence can diverge.** Of the 717 runs accepted by the task judge, 298 (41.6%) met fewer than half of their assessed skill requirements.
+- **What a task-level pass can miss.** One customer-acquisition plan passed all seven task criteria but satisfied only two of sixteen skill requirements. The run omitted the market-timing analysis and the final quality checklist.
 - **Procedure had the lowest adherence in all 11 configurations.** For example, GLM 5.2 under Codex scored 57.4% on deliverables and 43.8% on procedure.
 - **Agents followed explicit prohibitions more consistently than scope limits or stopping rules.** This pattern held across all 11 configurations.
 
@@ -76,18 +72,73 @@ Bold marks the highest observed score in each harness. Qwen 3.8-Max ran only und
 
 The explorer covers **seven configurations**. Six also appear in the paper’s main table. The seventh, GLM-5.3-Flash under Claude Code, uses the first of three execution rounds. Each column averages over skills with assessed requirements of that type.
 
-<details>
-<summary>View the released scores by requirement type</summary>
+**Scores by model and requirement type**
 
-| Model | Harness | Content | Format | Coverage | Step | Evidence | Tool | Negative | Boundary | Termination |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Claude Opus 5 | Codex | 56.28% | 58.08% | 50.18% | 41.95% | 50.06% | 44.44% | 56.86% | 43.96% | 42.65% |
-| Claude Opus 5 | Claude Code | 54.09% | 55.69% | 53.83% | 52.22% | 50.70% | 47.47% | 60.65% | 43.60% | 54.41% |
-| GPT-5.6 Luna | Codex | 52.03% | 50.33% | 50.89% | 37.38% | 35.79% | 35.35% | 56.57% | 49.40% | 38.24% |
-| GPT-5.6 Luna | Claude Code | 51.52% | 46.18% | 48.20% | 39.24% | 39.75% | 49.49% | 59.02% | 48.19% | 30.88% |
-| Grok 4.5 | Codex | 43.20% | 48.61% | 34.86% | 31.00% | 19.96% | 34.34% | 44.08% | 19.32% | 30.88% |
-| Grok 4.5 | Claude Code | 42.91% | 43.34% | 41.48% | 37.11% | 17.71% | 35.35% | 45.92% | 32.61% | 39.71% |
-| GLM-5.3-Flash | Claude Code | 59.15% | 60.50% | 65.28% | 48.83% | 53.48% | 55.05% | 68.95% | 48.55% | 52.94% |
+<details>
+<summary>Claude Opus 5</summary>
+
+| Requirement type | Codex | Claude Code |
+| --- | ---: | ---: |
+| Content | 56.28% | 54.09% |
+| Format | 58.08% | 55.69% |
+| Coverage | 50.18% | 53.83% |
+| Step | 41.95% | 52.22% |
+| Evidence | 50.06% | 50.70% |
+| Tool | 44.44% | 47.47% |
+| Negative | 56.86% | 60.65% |
+| Boundary | 43.96% | 43.60% |
+| Termination | 42.65% | 54.41% |
+
+</details>
+
+<details>
+<summary>GPT-5.6 Luna</summary>
+
+| Requirement type | Codex | Claude Code |
+| --- | ---: | ---: |
+| Content | 52.03% | 51.52% |
+| Format | 50.33% | 46.18% |
+| Coverage | 50.89% | 48.20% |
+| Step | 37.38% | 39.24% |
+| Evidence | 35.79% | 39.75% |
+| Tool | 35.35% | 49.49% |
+| Negative | 56.57% | 59.02% |
+| Boundary | 49.40% | 48.19% |
+| Termination | 38.24% | 30.88% |
+
+</details>
+
+<details>
+<summary>Grok 4.5</summary>
+
+| Requirement type | Codex | Claude Code |
+| --- | ---: | ---: |
+| Content | 43.20% | 42.91% |
+| Format | 48.61% | 43.34% |
+| Coverage | 34.86% | 41.48% |
+| Step | 31.00% | 37.11% |
+| Evidence | 19.96% | 17.71% |
+| Tool | 34.34% | 35.35% |
+| Negative | 44.08% | 45.92% |
+| Boundary | 19.32% | 32.61% |
+| Termination | 30.88% | 39.71% |
+
+</details>
+
+<details>
+<summary>GLM-5.3-Flash</summary>
+
+| Requirement type | Claude Code |
+| --- | ---: |
+| Content | 59.15% |
+| Format | 60.50% |
+| Coverage | 65.28% |
+| Step | 48.83% |
+| Evidence | 53.48% |
+| Tool | 55.05% |
+| Negative | 68.95% |
+| Boundary | 48.55% |
+| Termination | 52.94% |
 
 </details>
 
