@@ -26,6 +26,8 @@ jobs:
           python-version: '3.13'
       - name: Check source and committed site data
         run: python scripts/build_site_data.py --check
+      - name: Run the README quick start
+        run: python examples/check_c29.py
       - name: Build site data
         run: python scripts/build_site_data.py
       - name: Assemble Pages artifact

@@ -37,7 +37,7 @@ python scripts/build_site_data.py --check
 python -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-Update the released-score tables in the README as well. Compare those values with the generated JSON and downloadable CSV. The homepage’s overall-adherence table comes from Table 2 of the paper and has a different set of configurations.
+Review the generated JSON and downloadable CSV against the source CSV. The paper-results section of the site uses Table 2 of the paper for its 11 configurations. The README links readers to both sets of results.
 
 ## Change a skill or check
 
