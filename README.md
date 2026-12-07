@@ -6,7 +6,7 @@
 
 *A benchmark for measuring how closely agents follow the skills they are given.*
 
-**96 skills** · **10 domains** · **2,194 constraints** · **1,056 runs**
+**96 skills** · [**10 domains**](https://mr5xiaojie.github.io/skillexperiment/assets/skill-domains.svg) · **2,194 constraints** · **1,056 runs**
 
 [📄 Paper](paper/skillif.pdf) · [📊 Results explorer](https://mr5xiaojie.github.io/skillexperiment/) · [🗂️ Skill packages](complex-skills/) · [⬇️ Scores (CSV)](results/configuration_scores.csv)
 
@@ -24,13 +24,16 @@ SkillIF asks two questions about the same run. Did the agent accomplish the task
 
 > **Figure 1. The SkillIF evaluation pipeline.** Each agent receives a skill and task inputs in a fresh workspace. Tool calls, responses, and output files provide the evidence for scoring individual requirements.
 
-## 🌐 Application domains
+<details>
+<summary>View the 10 application domains</summary>
 
 <p align="center">
   <a href="https://mr5xiaojie.github.io/skillexperiment/assets/skill-domains.svg">
     <img src="docs/assets/skill-domains.svg" width="780" alt="Distribution of 96 skills across 10 domains, with 8 to 12 skills per domain. Frontend, Design &amp; Games has 12, and Marketing &amp; Content has 11.">
   </a>
 </p>
+
+</details>
 
 ## 🔬 What SkillIF measures
 
